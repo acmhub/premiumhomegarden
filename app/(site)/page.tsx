@@ -5,7 +5,7 @@ import HowTo from "@/components/home/how-to";
 import Portfolio from "@/components/home/portfolio";
 import Products from "@/components/home/products";
 import Reviews from "@/components/home/reviews";
-import Services from "@/components/home/services";
+import ServicesOverview from "@/components/ui/services-overview";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
@@ -18,7 +18,7 @@ export default function HomePage() {
 	return (
 		<>
 			<Hero />
-			<Services />
+			<ServicesOverview className="max-sm:py-20" />
 			<Products />
 			<About />
 			<Reviews />
