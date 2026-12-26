@@ -39,7 +39,7 @@ export default function About() {
 					<Photo
 						src="/images/fillers/windowsdoors.webp"
 						alt="Ferestre și uși"
-						sizes="(min-width: 1288px) 710px, (min-width: 1001px) 58vw, 100vw"
+						sizes="(min-width: 1536px) 825px, (min-width: 1001px) 58vw, 100vw"
 						className="aspect-[3/2]"
 						imageClassName="[scale:1.12]"
 						settle

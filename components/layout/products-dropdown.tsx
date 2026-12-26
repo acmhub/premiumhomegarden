@@ -65,7 +65,7 @@ export default function ProductsDropdown({ id, onNavigate }: ProductsDropdownPro
 							<Image
 								src={highlight}
 								alt=""
-								sizes="500px"
+								sizes="(min-width: 1536px) 582px, 500px"
 								className={`object-cover transition-opacity [scale:1.05] duration-300 ${crops[path] ?? ""} ${path === shownPath ? "" : "opacity-0"}`}
 								loading="eager"
 								fill

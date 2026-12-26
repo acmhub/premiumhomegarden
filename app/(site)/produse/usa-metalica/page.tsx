@@ -96,7 +96,7 @@ export default function UsaMetalicaPage() {
 									<Image
 										src={source}
 										alt={`Ușă Metalică ${name}`}
-										sizes="(min-width: 1001px) 224px, (min-width: 641px) 33vw, 50vw"
+										sizes="(min-width: 1001px) 260px, (min-width: 641px) 33vw, 50vw"
 										fill
 									/>
 								</span>

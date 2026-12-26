@@ -25,7 +25,7 @@ export default function PereteAntivantPage() {
 								<Photo
 									src={source}
 									alt={title}
-									sizes="(min-width: 1288px) 827px, (min-width: 1001px) 67vw, 100vw"
+									sizes="(min-width: 1536px) 960px, (min-width: 1001px) 67vw, 100vw"
 									className={`aspect-[757/500] ${isCardRight ? "lg:[grid-area:1/1/2/9]" : "lg:[grid-area:1/5/2/13]"}`}
 									imageClassName="[scale:1.04]"
 									preload={index === 0}

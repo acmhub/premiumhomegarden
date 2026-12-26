@@ -19,8 +19,8 @@ function ProjectLink({ source, alt, className, crop, sizes }: ProjectLinkProps) 
 }
 
 const half = "col-span-1 max-lg:order-2 max-lg:aspect-[3/4] lg:col-span-5";
-const narrowSizes = "(min-width: 1288px) 505px, (min-width: 1001px) 42vw, 50vw";
-const wideSizes = "(min-width: 1288px) 710px, (min-width: 1001px) 58vw, 100vw";
+const narrowSizes = "(min-width: 1536px) 586px, (min-width: 1001px) 42vw, 50vw";
+const wideSizes = "(min-width: 1536px) 825px, (min-width: 1001px) 58vw, 100vw";
 
 export default function Portfolio() {
 	return (

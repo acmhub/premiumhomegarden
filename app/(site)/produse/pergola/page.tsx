@@ -27,7 +27,7 @@ export default function PergolaPage() {
 								<Photo
 									src={source}
 									alt={title}
-									sizes="(min-width: 1288px) 604px, (min-width: 1001px) 50vw, 100vw"
+									sizes="(min-width: 1536px) 701px, (min-width: 1001px) 50vw, 100vw"
 									className="aspect-[703/568] lg:sticky lg:top-[120px]"
 									imageClassName="[scale:1.05]"
 									preload={index === 0}

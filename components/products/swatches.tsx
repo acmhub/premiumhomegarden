@@ -13,7 +13,7 @@ export function Swatch({ source, alt, label }: { source: string; alt: string; la
 	return (
 		<li>
 			<span className="photo mb-3 aspect-[3/2]">
-				<Image src={source} alt={alt} sizes="(min-width: 1001px) 194px, 33vw" fill />
+				<Image src={source} alt={alt} sizes="(min-width: 1001px) 225px, 33vw" fill />
 			</span>
 			{label}
 		</li>

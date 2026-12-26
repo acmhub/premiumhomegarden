@@ -35,7 +35,7 @@ export default function PereteCortinaPage() {
 												src={image}
 												alt={`${title}, profil`}
 												className="object-contain mix-blend-multiply"
-												sizes="(min-width: 1001px) 297px, 43vw"
+												sizes="(min-width: 1001px) 345px, 43vw"
 												fill
 											/>
 										</div>
@@ -43,7 +43,7 @@ export default function PereteCortinaPage() {
 										<Photo
 											src={image}
 											alt={title}
-											sizes="(min-width: 1001px) 396px, 57vw"
+											sizes="(min-width: 1001px) 460px, 57vw"
 											className="aspect-[4/5] min-w-0 flex-[4_1_0%]"
 											preload={index === 0}
 											settle={index > 0}

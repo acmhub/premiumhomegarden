@@ -29,7 +29,7 @@ export default function AboutPage() {
 					<Photo
 						src="/images/fillers/windowsdoors.webp"
 						alt="Ferestre și uși"
-						sizes="(min-width: 1288px) 1240px, 100vw"
+						sizes="(min-width: 1536px) 1440px, 100vw"
 						className="mt-[clamp(40px,4.45vw,64px)] aspect-[1240/560]"
 						imageClassName="object-[50%_58%]"
 						quality={85}
@@ -61,14 +61,14 @@ export default function AboutPage() {
 						<Photo
 							src="/images/fillers/hala2.webp"
 							alt="Producător Tâmplărie PVC"
-							sizes="(min-width: 1001px) 292px, 50vw"
+							sizes="(min-width: 1001px) 339px, 50vw"
 							className="aspect-[3/4]"
 							settle
 						/>
 						<Photo
 							src="/images/fillers/hala1.webp"
 							alt="Producător Tâmplărie PVC"
-							sizes="(min-width: 1001px) 292px, 50vw"
+							sizes="(min-width: 1001px) 339px, 50vw"
 							className="mt-16 aspect-[3/4]"
 							settle
 						/>

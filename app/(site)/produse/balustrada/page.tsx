@@ -22,7 +22,7 @@ export default function BalustradaPage() {
 					<Photo
 						src={glassRailing.source}
 						alt={glassRailing.title}
-						sizes="(min-width: 1288px) 710px, (min-width: 1001px) 58vw, 100vw"
+						sizes="(min-width: 1536px) 825px, (min-width: 1001px) 58vw, 100vw"
 						className="aspect-[3/2] lg:col-span-7"
 						preload
 					/>
@@ -35,7 +35,7 @@ export default function BalustradaPage() {
 						<Photo
 							src={aluminiumRailing.source}
 							alt={aluminiumRailing.title}
-							sizes="(min-width: 1288px) 604px, (min-width: 1001px) 50vw, 100vw"
+							sizes="(min-width: 1536px) 701px, (min-width: 1001px) 50vw, 100vw"
 							className="aspect-square"
 							imageClassName="[scale:1.05]"
 							settle
@@ -48,7 +48,7 @@ export default function BalustradaPage() {
 						<Photo
 							src={perforatedRailing.source}
 							alt={perforatedRailing.title}
-							sizes="(min-width: 1288px) 498px, (min-width: 1001px) 42vw, 100vw"
+							sizes="(min-width: 1536px) 578px, (min-width: 1001px) 42vw, 100vw"
 							className="aspect-[498/640]"
 							settle
 						/>

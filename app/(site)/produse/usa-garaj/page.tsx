@@ -25,7 +25,7 @@ export default function UsaGarajPage() {
 							<Photo
 								src={source}
 								alt={title}
-								sizes="(min-width: 1288px) 620px, (min-width: 1001px) 50vw, 100vw"
+								sizes="(min-width: 1536px) 720px, (min-width: 1001px) 50vw, 100vw"
 								className={`max-lg:aspect-[3/2] ${index % 2 === 1 ? "lg:order-2" : ""}`}
 								imageClassName={crops[index]}
 								preload={index === 0}

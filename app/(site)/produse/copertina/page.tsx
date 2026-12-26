@@ -29,7 +29,7 @@ export default function CopertinaPage() {
 								<Photo
 									src={source}
 									alt={title}
-									sizes="(min-width: 1288px) 588px, (min-width: 1001px) 50vw, 100vw"
+									sizes="(min-width: 1536px) 683px, (min-width: 1001px) 50vw, 100vw"
 									className="aspect-[703/480]"
 									imageClassName="[scale:1.03]"
 									preload={index === 0}

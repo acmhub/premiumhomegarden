@@ -24,7 +24,7 @@ export default function CallToAction({ white = false }: { white?: boolean }) {
 				<Photo
 					src="/images/fillers/windowsdoors.webp"
 					alt="Solicită ofertă de preț gratuit"
-					sizes="(min-width: 1288px) 723px, (min-width: 1001px) 58vw, 100vw"
+					sizes="(min-width: 1536px) 840px, (min-width: 1001px) 58vw, 100vw"
 					className="aspect-[3/2] lg:aspect-auto lg:min-h-[420px]"
 					imageClassName="max-lg:[scale:1.12]"
 					settle

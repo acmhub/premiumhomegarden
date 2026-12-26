@@ -11,14 +11,21 @@
 	--body: #555969;
 	--glide: cubic-bezier(0.22, 0.7, 0.2, 1);
 
-	/* Space between the edge of the window and the 1240px content column. */
+	--content: 1440px;
+	/* Space between the edge of the window and the content column. */
 	--gutter: 20px;
-	--edge: max(var(--gutter), calc((100vw - 1240px) / 2));
+	--edge: max(var(--gutter), calc((100vw - var(--content)) / 2));
 }
 
 @media (min-width: 641px) {
 	:root {
 		--gutter: 24px;
+	}
+}
+
+@media (min-width: 1001px) {
+	:root {
+		--gutter: clamp(32px, 3.2vw, 48px);
 	}
 }
 
@@ -46,7 +53,7 @@
 		==================== */
 	.wrap {
 		width: 100%;
-		max-width: calc(1240px + 2 * var(--gutter));
+		max-width: calc(var(--content) + 2 * var(--gutter));
 		margin-inline: auto;
 		padding-inline: var(--gutter);
 	}

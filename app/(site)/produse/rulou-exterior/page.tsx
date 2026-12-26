@@ -31,7 +31,7 @@ export default function RulouExteriorPage() {
 							<Photo
 								src={source}
 								alt={title}
-								sizes="(min-width: 1288px) 500px, (min-width: 1001px) 40vw, 100vw"
+								sizes="(min-width: 1536px) 581px, (min-width: 1001px) 40vw, 100vw"
 								className={`aspect-[4/3] lg:col-span-5 ${isMirrored ? "order-2" : ""}`}
 								imageClassName="[scale:1.05]"
 								preload={index === 0}
@@ -44,7 +44,7 @@ export default function RulouExteriorPage() {
 										src={profile}
 										alt={title}
 										className="object-contain mix-blend-multiply"
-										sizes="(min-width: 1001px) 300px, 100vw"
+										sizes="(min-width: 1001px) 348px, 100vw"
 										fill
 									/>
 								</div>

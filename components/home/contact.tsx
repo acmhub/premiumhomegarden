@@ -23,7 +23,7 @@ export default function Contact() {
 						<Photo
 							src="/images/fillers/services/measurement.webp"
 							alt=""
-							sizes="(min-width: 1288px) 720px, 100vw"
+							sizes="(min-width: 1536px) 836px, 100vw"
 							className="flex-1 max-lg:aspect-[3/2] max-lg:flex-none lg:min-h-[300px]"
 							imageClassName="object-[12%_50%]"
 							settle

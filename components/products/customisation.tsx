@@ -69,7 +69,7 @@ export default function Customisation({ data, dark = false }: CustomisationProps
 										src={source}
 										alt={label}
 										className="object-contain"
-										sizes="(min-width: 1001px) 286px, 50vw"
+										sizes="(min-width: 1001px) 332px, 50vw"
 										fill
 									/>
 								</span>
