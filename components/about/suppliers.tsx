@@ -3,17 +3,17 @@ import suppliers from "@/data/suppliers";
 
 export default function Suppliers() {
 	return (
-		<section className="bg-gunmetal section-spacing py-8">
-			<div className="text-white px-5 lg:px-10">
-				<h2 className="text-2xl text-center mb-8">Lucrăm doar cu cei mai buni</h2>
+		<section className="section bg-white">
+			<div className="wrap">
+				<h2 className="title-2 mb-[clamp(40px,4.45vw,64px)]">Lucrăm doar cu cei mai buni</h2>
 
-				<div className="grid grid-cols-2 md:grid-cols-5 xl:grid-cols-10 gap-10">
-					{suppliers.map(({ logo, name }) => (
-						<div className="relative block h-8 w-20 m-auto" key={name}>
-							<Image src={logo} alt={name} title={name} className="object-contain" fill unoptimized />
-						</div>
+				<ul className="grid grid-cols-2 items-center justify-items-center gap-x-7 gap-y-11 sm:grid-cols-3 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-5">
+					{suppliers.map(({ logo, name, isLight }) => (
+						<li className="relative h-[84px] w-full max-w-[172px]" key={name}>
+							<Image src={logo} alt={name} title={name} className={`object-contain ${isLight ? "brightness-[0.6]" : ""}`} fill unoptimized />
+						</li>
 					))}
-				</div>
+				</ul>
 			</div>
 		</section>
 	);
