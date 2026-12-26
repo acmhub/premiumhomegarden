@@ -51,11 +51,11 @@ export default function Navigation() {
 
 	return (
 		<header className="sticky top-0 z-10 -mb-px bg-navy text-white" onKeyDown={handleKeyDown} ref={headerRef}>
-			<nav aria-label="Principal" className="wrap flex h-[88px] items-center nav:gap-10 min-[1280px]:gap-14">
+			<nav aria-label="Principal" className="wrap flex h-[88px] items-center nav:gap-14">
 				<Link
 					href="/"
 					aria-label="Home & Garden Premium Solutions, acasă"
-					className="flex-none max-[340px]:[zoom:0.9]"
+					className="flex-none"
 					onClick={close}
 				>
 					<Logo size="header" />
@@ -145,7 +145,7 @@ export default function Navigation() {
 
 			{isMobileOpen && (
 				<div
-					className="panel-drop absolute inset-x-0 top-[88px] flex max-h-[calc(100dvh-88px)] flex-col overflow-y-auto bg-ink px-5 pb-8 pt-3 nav:hidden"
+					className="panel-drop absolute inset-x-0 top-[88px] flex max-h-[calc(100dvh-88px)] flex-col overflow-y-auto bg-navy shadow-[0_40px_40px_-24px_rgb(20_22_36/0.45)] px-5 pb-8 pt-3 nav:hidden"
 					id={MOBILE_MENU_ID}
 				>
 					{navRoutes.map(({ path, label }) => {

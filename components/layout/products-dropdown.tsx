@@ -26,7 +26,7 @@ export default function ProductsDropdown({ id, onNavigate }: ProductsDropdownPro
 
 	return (
 		<div
-			className="panel-drop absolute inset-x-0 top-[88px] hidden max-h-[calc(100dvh-88px)] overflow-y-auto bg-ink nav:block"
+			className="panel-drop absolute inset-x-0 top-[88px] hidden max-h-[calc(100dvh-88px)] overflow-y-auto bg-navy shadow-[0_40px_40px_-24px_rgb(20_22_36/0.45)] nav:block"
 			id={id}
 		>
 			<div className="wrap grid grid-cols-12 gap-x-8 pb-12 pt-10">
@@ -60,7 +60,7 @@ export default function ProductsDropdown({ id, onNavigate }: ProductsDropdownPro
 
 				<div className="col-span-5 flex flex-col">
 					{/* All photos load when the menu opens, so that they are ready when they are needed. */}
-					<div className="relative min-h-[300px] flex-1 overflow-hidden bg-navy" aria-hidden="true">
+					<div className="relative min-h-[300px] flex-1 overflow-hidden bg-navy-light" aria-hidden="true">
 						{productLinks.map(({ path, highlight }) => (
 							<Image
 								src={highlight}

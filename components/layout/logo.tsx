@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const sizes = {
-	header: { root: "flex items-center gap-4", emblem: 72, name: 164, tagline: 118, text: "flex flex-col gap-[7px]" },
+	header: { root: "flex items-center gap-3", emblem: 54, name: 126, tagline: 92, text: "flex flex-col gap-[5px]" },
 	footer: { root: "flex flex-col gap-5", emblem: 104, name: 188, tagline: 136, text: "flex flex-col gap-2.5" },
 };
 
