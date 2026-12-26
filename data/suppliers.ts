@@ -1,21 +1,18 @@
 interface Supplier {
 	name: string;
 	logo: string;
-	/** Drawn in white, for dark backgrounds. */
-	isLight?: boolean;
+	/** Drawn size, which evens out the visual weight of the logos. */
+	width: number;
+	height: number;
 }
 
 const suppliers: Supplier[] = [
-	{ name: "Altest", logo: "/images/suppliers/altest-monochrome.svg" },
-	{ name: "Axor", logo: "/images/suppliers/axor-monochrome.svg", isLight: true },
-	{ name: "Cortizo", logo: "/images/suppliers/cortizo-monochrome.svg" },
-	{ name: "Gretsch-Unitas", logo: "/images/suppliers/gu-monochrome.svg" },
-	{ name: "Klass", logo: "/images/suppliers/klass-monochrome.svg" },
-	{ name: "Maco Multimatic", logo: "/images/suppliers/maco-monochrome.svg" },
-	{ name: "PBT Romania", logo: "/images/suppliers/pbtro-monochrome.svg" },
-	{ name: "Profilco", logo: "/images/suppliers/profilco-monochrome.svg" },
-	{ name: "Salamander", logo: "/images/suppliers/salamander-monochrome.svg" },
-	{ name: "Vorne", logo: "/images/suppliers/vorne-monochrome.svg" },
+	{ name: "Salamander", logo: "/images/suppliers/salamander-monochrome.svg", width: 172, height: 99 },
+	{ name: "Maco Multimatic", logo: "/images/suppliers/maco-monochrome.svg", width: 96, height: 112 },
+	{ name: "Profilco", logo: "/images/suppliers/profilco-monochrome.svg", width: 140, height: 72 },
+	{ name: "Cortizo", logo: "/images/suppliers/cortizo-monochrome.svg", width: 176, height: 44 },
+	{ name: "Gretsch-Unitas", logo: "/images/suppliers/gu-monochrome.svg", width: 124, height: 88 },
+	{ name: "PBT Romania", logo: "/images/suppliers/pbtro-monochrome.svg", width: 168, height: 88 },
 ];
 
 export default suppliers;
