@@ -8,15 +8,15 @@ const reviews = [
 		author: "Elena A.",
 	},
 	{
-		review: "Se lucrează foarte bine și rapid cu dânșii. Până acum nu a existat nici o întrebare fără răspuns și nici o problemă fără rezolvare. Suntem foarte foarte multumiți. Mult succes.",
+		review: "Se lucrează foarte bine și rapid cu dânșii. Până acum nu a existat nici o întrebare fără răspuns și nici o problemă fără rezolvare. Suntem foarte foarte mulțumiți. Mult succes.",
 		author: "Maria A.",
 	},
 	{
-		review: "Totul este lucrat cu serioziate, acuratețe, rezultând un produs la înalte standarde. Mulțumim!",
+		review: "Totul este lucrat cu seriozitate, acuratețe, rezultând un produs la înalte standarde. Mulțumim!",
 		author: "Ion A.",
 	},
 	{
-		review: "Seriozitate și profesionalism sunt cuvintele cele mai potrivite pentru a descrie această firmă. Suntem multumiți de servicii și de rapiditatea cu care ne sunt rezolvate orice cerințe.",
+		review: "Seriozitate și profesionalism sunt cuvintele cele mai potrivite pentru a descrie această firmă. Suntem mulțumiți de servicii și de rapiditatea cu care ne sunt rezolvate orice cerințe.",
 		author: "Ana A.",
 	},
 	{

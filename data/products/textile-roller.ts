@@ -1,4 +1,6 @@
-export const zebra = [
+import type { ProductModel } from "@/types";
+
+export const zebra: ProductModel[] = [
 	{ source: "/images/products/roleta-textila/zebra/Day-Night-1-m.jpg", name: "Day Night 1 m" },
 	{ source: "/images/products/roleta-textila/zebra/Day-Night-3-m.jpg", name: "Day Night 3 m" },
 	{ source: "/images/products/roleta-textila/zebra/Day-Night-4-m.jpg", name: "Day Night 4 m" },
@@ -68,7 +70,7 @@ export const zebra = [
 	{ source: "/images/products/roleta-textila/zebra/Day-Night-W15-m.jpg", name: "Day Night W15 m" },
 ];
 
-export const rolete = [
+export const rolete: ProductModel[] = [
 	{ source: "/images/products/roleta-textila/rolete/Bambus-032.jpg", name: "Bambus 032" },
 	{ source: "/images/products/roleta-textila/rolete/Bambus-038.jpg", name: "Bambus 038" },
 	{ source: "/images/products/roleta-textila/rolete/Bambus-039.jpg", name: "Bambus 039" },
@@ -301,7 +303,7 @@ export const rolete = [
 	{ source: "/images/products/roleta-textila/rolete/YT10.jpg", name: "YT10" },
 ];
 
-export const jaluzele = [
+export const jaluzele: ProductModel[] = [
 	{ source: "/images/products/roleta-textila/jaluzele/anaana.jpg", name: "anaana" },
 	{ source: "/images/products/roleta-textila/jaluzele/blackout.jpg", name: "blackout" },
 	{ source: "/images/products/roleta-textila/jaluzele/catycaty.jpg", name: "catycaty" },

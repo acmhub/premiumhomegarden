@@ -1,4 +1,6 @@
-const fireDoor = [
+import type { ProductModel } from "@/types";
+
+const fireDoor: ProductModel[] = [
 	{
 		source: "/images/products/usa-antifoc/models/model1.webp",
 		name: "Model 1",

@@ -1,4 +1,6 @@
-export const panelModels = [
+import type { ProductModel } from "@/types";
+
+export const panelModels: ProductModel[] = [
 	{
 		source: "/images/products/panel-ornamental/models/101.jpg",
 		name: "HG 101",
@@ -565,7 +567,7 @@ export const panelModels = [
 	},
 	{
 		source: "/images/products/panel-ornamental/models/R2202.jpg",
-		name: "HG R2203",
+		name: "HG R2202",
 	},
 	{
 		source: "/images/products/panel-ornamental/models/R2204.jpg",
@@ -693,7 +695,7 @@ export const panelModels = [
 	},
 ];
 
-export const stainedModels = [
+export const stainedModels: ProductModel[] = [
 	{
 		source: "/images/products/panel-ornamental/glass/1437.webp",
 		name: "1437",
@@ -1152,7 +1154,7 @@ export const stainedModels = [
 	},
 ];
 
-export const glassModels = [
+export const glassModels: ProductModel[] = [
 	{
 		source: "/images/products/panel-ornamental/stained-glass/model_anna.webp",
 		name: "Anna",

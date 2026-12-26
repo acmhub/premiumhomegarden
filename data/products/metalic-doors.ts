@@ -1,4 +1,6 @@
-const metalicDoors = [
+import type { ProductModel } from "@/types";
+
+const metalicDoors: ProductModel[] = [
 	{
 		source: "/images/products/usa-metalica/models/ds9200.webp",
 		name: "HG UM 9200",
