@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import LineSeparator from "@/components/ui/line-separator";
+import TitleBand from "@/components/ui/title-band";
 
 export default function SiteError({ error }: { error: Error & { digest?: string } }) {
 	useEffect(() => {
@@ -10,17 +10,17 @@ export default function SiteError({ error }: { error: Error & { digest?: string 
 	}, [error]);
 
 	return (
-		<div className="container page-navbar-offset section-spacing">
-			<h1 className="page-title">Eroare</h1>
-			<LineSeparator />
+		<>
+			<TitleBand>Eroare</TitleBand>
 
-			<p className="max-w-xl mx-auto text-center">
-				Ne pare rău, s-a produs o eroare. Te rugăm să încerci mai târziu.
-			</p>
-
-			<Link href="/" className="button button-khaki font-cinzel w-fit mx-auto mt-10">
-				Înapoi la prima pagină
-			</Link>
-		</div>
+			<section className="section bg-white">
+				<div className="wrap">
+					<p className="lead max-w-xl">Ne pare rău, s-a produs o eroare. Te rugăm să încerci mai târziu.</p>
+					<Link href="/" className="btn btn-navy mt-8">
+						Înapoi la prima pagină
+					</Link>
+				</div>
+			</section>
+		</>
 	);
 }

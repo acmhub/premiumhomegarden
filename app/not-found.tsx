@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/layout/site-footer";
 import SiteHeader from "@/components/layout/site-header";
-import LineSeparator from "@/components/ui/line-separator";
+import TitleBand from "@/components/ui/title-band";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,23 +15,17 @@ export default function NotFound() {
 		<>
 			<SiteHeader />
 
-			<main className="font-maven">
-				<div className="container page-navbar-offset section-spacing">
-					<h1 className="page-title">
-						<span className="text-base">Eroare</span>
-						<br />
-						<span className="text-8xl">404</span>
-					</h1>
-					<LineSeparator />
+			<main>
+				<TitleBand>Eroare 404</TitleBand>
 
-					<p className="max-w-xl mx-auto text-center">
-						Ne pare rău, însă pagina pe care ai solicitat-o nu mai există.
-					</p>
-
-					<Link href="/" className="button button-khaki font-cinzel w-fit mx-auto mt-10">
-						Înapoi la prima pagină
-					</Link>
-				</div>
+				<section className="section bg-white">
+					<div className="wrap">
+						<p className="lead max-w-xl">Ne pare rău, însă pagina pe care ai solicitat-o nu mai există.</p>
+						<Link href="/" className="btn btn-navy mt-8">
+							Înapoi la prima pagină
+						</Link>
+					</div>
+				</section>
 			</main>
 
 			<SiteFooter />

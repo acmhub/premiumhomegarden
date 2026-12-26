@@ -19,22 +19,30 @@ export default function CookieConsentToggle() {
 	};
 
 	return (
-		<label htmlFor="toggle-cookies" className="flex items-center w-fit mx-auto space-x-4 cursor-pointer">
-			<span>Refuzate</span>
-			<span className="relative">
-				<input
-					id="toggle-cookies"
-					type="checkbox"
+		<section className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 bg-mist p-[clamp(28px,3.4vw,48px)]">
+			<p className="title-3 !text-[22px]" id="cookie-consent">
+				Modificați mai jos utilizarea cookie-urilor
+			</p>
+
+			<div className="flex items-center gap-4 font-medium">
+				<span className={isGranted ? "text-[#6b6e7c]" : ""}>Refuzate</span>
+				<button
+					type="button"
 					role="switch"
-					aria-label="Cookie-uri"
-					className="sr-only peer"
-					checked={isGranted}
-					onChange={handleChange}
-				/>
-				<span className="block w-10 h-6 rounded-full shadow-inner bg-red-800 peer-checked:bg-emerald-700 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-khaki" />
-				<span className="block absolute transition-all inset-y-0 left-0 w-4 h-4 m-1 rounded-full shadow peer-checked:right-0 peer-checked:left-auto bg-white" />
-			</span>
-			<span>Acceptate</span>
-		</label>
+					aria-checked={isGranted}
+					aria-labelledby="cookie-consent"
+					className="relative h-11 w-16"
+					onClick={handleChange}
+				>
+					<span
+						className={`absolute inset-x-0 top-1.5 h-8 transition-colors duration-[250ms] ${isGranted ? "bg-gold-dark" : "bg-[#8a8d9b]"}`}
+					/>
+					<span
+						className={`absolute left-1 top-2.5 h-6 w-6 bg-white transition-transform duration-300 ease-glide ${isGranted ? "translate-x-8" : ""}`}
+					/>
+				</button>
+				<span className={isGranted ? "" : "text-[#6b6e7c]"}>Acceptate</span>
+			</div>
+		</section>
 	);
 }
