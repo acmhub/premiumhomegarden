@@ -11,6 +11,9 @@
 	--body: #555969;
 	--glide: cubic-bezier(0.22, 0.7, 0.2, 1);
 
+	/* Height of the bar with the logo and the menu, which lies over the top of the page. */
+	--header: 64px;
+
 	--content: 1440px;
 	/* Space between the edge of the window and the content column. */
 	--gutter: 20px;
@@ -26,6 +29,12 @@
 @media (min-width: 1001px) {
 	:root {
 		--gutter: clamp(32px, 3.2vw, 48px);
+	}
+}
+
+@media (min-width: 1231px) {
+	:root {
+		--header: 88px;
 	}
 }
 
@@ -73,6 +82,7 @@
 
 	.band {
 		padding-block: clamp(40px, 5vw, 72px);
+		padding-top: calc(var(--header) + clamp(40px, 5vw, 72px));
 		@apply bg-navy text-white;
 	}
 
@@ -191,6 +201,44 @@
 	/*  ====================
 		HEADER
 		==================== */
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		margin-bottom: calc(-1 * var(--header));
+		transition:
+			background-color 0.25s ease,
+			box-shadow 0.25s ease;
+		@apply text-white;
+	}
+
+	.site-header.is-solid {
+		box-shadow: 0 4px 24px rgb(20 22 36 / 0.14);
+		@apply bg-white text-ink;
+	}
+
+	.logo-part {
+		display: block;
+		forced-color-adjust: none;
+		mask: var(--file) center / 100% 100% no-repeat;
+		transition: background-color 0.25s ease;
+	}
+
+	.logo-emblem {
+		--file: url("/images/logo-emblem.svg");
+		aspect-ratio: 447.93 / 316.25;
+	}
+
+	.logo-name {
+		--file: url("/images/logo-name.svg");
+		aspect-ratio: 598 / 55.21;
+	}
+
+	.logo-tagline {
+		--file: url("/images/logo-tagline.svg");
+		aspect-ratio: 293.26 / 22.37;
+	}
+
 	.nav-item {
 		display: inline-flex;
 		align-items: center;
@@ -206,6 +254,15 @@
 	.nav-item:hover,
 	.nav-item.is-current {
 		color: #fff;
+	}
+
+	.is-solid .nav-item {
+		color: var(--body);
+	}
+
+	.is-solid .nav-item:hover,
+	.is-solid .nav-item.is-current {
+		color: var(--ink);
 	}
 
 	.nav-underline {
@@ -385,7 +442,9 @@
 	/*  ====================
 		HOMEPAGE
 		==================== */
+	/* The gradient starts below the header, on plain navy. */
 	.hero-sky {
+		padding-top: var(--header);
 		background: linear-gradient(
 			180deg,
 			#282b3d 0%,
@@ -413,7 +472,7 @@
 			#c6b4a1 84.3%,
 			#d1beaa 88.2%,
 			#dcc9b2 92%
-		);
+		) 0 var(--header) / 100% calc(100% - var(--header)) no-repeat var(--navy);
 	}
 
 	/* The house lights up when the page opens. */

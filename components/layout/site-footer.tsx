@@ -73,9 +73,9 @@ export default function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-4 text-[17px]">
+        <div className="mt-4 text-sm">
           <a href="https://websightify.ro" target="_blank" rel="noopener noreferrer" className="link-light">
-            Website realizat de <span className="text-[#ce1750]">Websightify</span>
+            Website realizat de <span className="text-[#f33962]">Websightify</span>
           </a>
         </div>
       </div>

@@ -26,14 +26,14 @@ export default function ProductsDropdown({ id, onNavigate }: ProductsDropdownPro
 
 	return (
 		<div
-			className="panel-drop absolute inset-x-0 top-[88px] hidden max-h-[calc(100dvh-88px)] overflow-y-auto bg-navy shadow-[0_40px_40px_-24px_rgb(20_22_36/0.45)] nav:block"
+			className="panel-drop absolute inset-x-0 top-[--header] hidden max-h-[calc(100dvh-var(--header))] overflow-y-auto border-t border-navy/10 bg-white shadow-[0_40px_40px_-24px_rgb(20_22_36/0.45)] nav:block"
 			id={id}
 		>
 			<div className="wrap grid grid-cols-12 gap-x-8 pb-12 pt-10">
 				<div className="col-span-7 grid grid-cols-2 gap-x-8 gap-y-8">
 					{productGroups.map(({ label, links }, index) => (
 						<div key={label}>
-							<p className="mb-2 font-display text-xl leading-[1.3] text-gold" id={`${id}-group-${index}`}>
+							<p className="mb-2 font-display text-xl leading-[1.3] text-gold-dark" id={`${id}-group-${index}`}>
 								{label}
 							</p>
 							<ul aria-labelledby={`${id}-group-${index}`}>
@@ -42,7 +42,7 @@ export default function ProductsDropdown({ id, onNavigate }: ProductsDropdownPro
 										<Link
 											href={path}
 											className={`inline-block py-1 text-lg leading-[1.4] underline decoration-1 underline-offset-[6px] transition-colors duration-200 ${
-												path === shownPath ? "text-white decoration-gold" : "text-white/[0.82] decoration-transparent"
+												path === shownPath ? "text-ink decoration-gold" : "text-body decoration-transparent"
 											}`}
 											aria-current={path === pathname ? "page" : undefined}
 											onMouseEnter={() => setShownPath(path)}
@@ -60,7 +60,7 @@ export default function ProductsDropdown({ id, onNavigate }: ProductsDropdownPro
 
 				<div className="col-span-5 flex flex-col">
 					{/* All photos load when the menu opens, so that they are ready when they are needed. */}
-					<div className="relative min-h-[300px] flex-1 overflow-hidden bg-navy-light" aria-hidden="true">
+					<div className="relative min-h-[300px] flex-1 overflow-hidden bg-mist" aria-hidden="true">
 						{productLinks.map(({ path, highlight }) => (
 							<Image
 								src={highlight}
@@ -80,7 +80,7 @@ export default function ProductsDropdown({ id, onNavigate }: ProductsDropdownPro
 						</span>
 						<Link
 							href={PRODUCTS_PATH}
-							className="flex flex-none items-center gap-3 py-1 text-lg text-gold transition-colors hover:text-gold-light"
+							className="flex flex-none items-center gap-3 py-1 text-lg text-gold-dark transition-colors hover:text-ink"
 							onClick={onNavigate}
 						>
 							Produse
