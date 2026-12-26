@@ -51,11 +51,11 @@ export default function Navigation() {
 
 	return (
 		<header className="sticky top-0 z-10 -mb-px bg-navy text-white" onKeyDown={handleKeyDown} ref={headerRef}>
-			<nav aria-label="Principal" className="wrap flex h-[88px] items-center gap-14">
+			<nav aria-label="Principal" className="wrap flex h-[88px] items-center nav:gap-14">
 				<Link
 					href="/"
 					aria-label="Home & Garden Premium Solutions, acasă"
-					className="flex-none"
+					className="flex-none max-[340px]:[zoom:0.9]"
 					onClick={close}
 				>
 					<Logo size="header" />

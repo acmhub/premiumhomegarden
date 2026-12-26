@@ -14,10 +14,10 @@ export default function Hero() {
 				</p>
 
 				<div className="enter-3 mt-8 flex gap-4 max-sm:w-full">
-					<Link href="/produse" className="btn btn-gold max-sm:flex-1">
+					<Link href="/produse" className="btn btn-gold max-sm:flex-1 max-[359px]:px-4">
 						Produse
 					</Link>
-					<Link href="/servicii" className="btn btn-ghost max-sm:flex-1">
+					<Link href="/servicii" className="btn btn-ghost max-sm:flex-1 max-[359px]:px-4">
 						Servicii
 					</Link>
 				</div>
