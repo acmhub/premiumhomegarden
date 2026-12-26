@@ -1,4 +1,6 @@
-export const rollerTypes = [
+import type { CustomisationCategory, ProductVariant } from "@/types";
+
+export const rollerTypes: ProductVariant[] = [
 	{
 		source: "/images/products/rulou-exterior/applied.webp",
 		profile: "/images/products/rulou-exterior/rulou-aplicat-transparent.webp",
@@ -17,7 +19,7 @@ export const rollerTypes = [
 	},
 ];
 
-export const customisationData = [
+export const customisationData: CustomisationCategory[] = [
 	{
 		label: "Acționare",
 		items: [

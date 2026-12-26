@@ -1,8 +1,9 @@
 import { IoMailOpenOutline } from "react-icons/io5";
 import { HiOutlinePhoneArrowDownLeft } from "react-icons/hi2";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import type { SocialLink } from "@/types";
 
-const socials = [
+const socials: SocialLink[] = [
 	{
 		href: "mailto:solution.phg@gmail.com",
 		Icon: IoMailOpenOutline,
@@ -29,5 +30,7 @@ const socials = [
 		label: "Whatsapp",
 	},
 ];
+
+export const [emailLink, phoneLink, ...socialNetworks] = socials;
 
 export default socials;

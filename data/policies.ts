@@ -1,3 +1,5 @@
+import type { PolicyParagraph } from "@/types";
+
 export const cookiePolicy = [
 	{
 		title: "Introducere",
@@ -73,7 +75,7 @@ export const cookiePolicy = [
 	},
 ];
 
-export const privacyPolicy = [
+export const privacyPolicy: { title: string; paragraphs: PolicyParagraph[] }[] = [
 	{
 		title: "Informații generale",
 		paragraphs: [

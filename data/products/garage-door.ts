@@ -1,4 +1,6 @@
-export const garageDoors = [
+import type { CustomisationCategory, ProductVariant } from "@/types";
+
+export const garageDoors: ProductVariant[] = [
 	{
 		source: "/images/products/usa-garaj/benefit.webp",
 		title: "Ușa de Garaj Benefit",
@@ -32,7 +34,7 @@ export const garageDoors = [
 	},
 ];
 
-export const customisationData = [
+export const customisationData: CustomisationCategory[] = [
 	{
 		label: "Vitrare",
 		items: [

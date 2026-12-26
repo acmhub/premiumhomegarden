@@ -1,4 +1,6 @@
-const curtainWallTypes = [
+import type { ProductVariant } from "@/types";
+
+const curtainWallTypes: ProductVariant[] = [
 	{
 		source: "/images/products/perete-cortina/semi-wall.webp",
 		profile: "/images/products/perete-cortina/pr-semi.webp",

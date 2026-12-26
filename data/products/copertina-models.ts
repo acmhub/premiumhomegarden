@@ -1,4 +1,6 @@
-const copertinaModels = [
+import type { ProductVariant } from "@/types";
+
+const copertinaModels: ProductVariant[] = [
 	{
 		source: "/images/products/copertina/ares.webp",
 		title: "Copertină Ares",

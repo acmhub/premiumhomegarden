@@ -1,4 +1,6 @@
-const insectsNet = [
+import type { ProductVariant } from "@/types";
+
+const insectsNet: ProductVariant[] = [
 	{
 		source: "/images/products/plasa-insecte/plasa-plisse.webp",
 		title: "Plasă Insecte Plisse",

@@ -1,4 +1,6 @@
-export const pvcVariants = [
+import type { ProductVariant } from "@/types";
+
+export const pvcVariants: ProductVariant[] = [
 	{
 		source: "/images/products/tamplarie-pvc/fereastra.webp",
 		title: "Fereastră",
@@ -24,7 +26,7 @@ export const pvcVariants = [
 	},
 ];
 
-export const aluminiumVariants = [
+export const aluminiumVariants: ProductVariant[] = [
 	{
 		source: "/images/products/tamplarie-aluminiu/fereastra.webp",
 		title: "Fereastră",

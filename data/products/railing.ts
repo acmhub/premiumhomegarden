@@ -1,4 +1,6 @@
-export const railingTypes = [
+import type { ProductModel, ProductVariant } from "@/types";
+
+export const railingTypes: ProductVariant[] = [
 	{
 		source: "/images/products/balustrada/glass-railing.webp",
 		title: "Balustradă din Sticlă",
@@ -23,7 +25,7 @@ export const railingTypes = [
 	},
 ];
 
-export const railingModels = [
+export const railingModels: ProductModel[] = [
 	{
 		source: "/images/products/balustrada/type1.svg",
 		name: "Prindere prin Stâlp",

@@ -1,4 +1,6 @@
-const glass = [
+import type { ProductVariant } from "@/types";
+
+const glass: ProductVariant[] = [
 	{
 		source: "/images/products/sticla/color.webp",
 		title: "Sticla Colorată în Masă",

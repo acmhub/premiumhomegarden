@@ -1,4 +1,6 @@
-const windwallTypes = [
+import type { ProductVariant } from "@/types";
+
+const windwallTypes: ProductVariant[] = [
 	{
 		source: "/images/products/perete-antivant/rulou-casetat.webp",
 		title: "Rulou de Folie Casetat",

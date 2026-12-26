@@ -1,4 +1,6 @@
-const pergolaModels = [
+import type { ProductVariant } from "@/types";
+
+const pergolaModels: ProductVariant[] = [
 	{
 		source: "/images/products/pergola/4season.webp",
 		title: "Pergolă 4Seasons",
