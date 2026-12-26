@@ -367,6 +367,15 @@
 		color: var(--ink);
 	}
 
+	.on-dark .tab {
+		color: rgb(255 255 255 / 0.78);
+	}
+
+	.on-dark .tab:hover,
+	.on-dark .tab[aria-selected="true"] {
+		color: #fff;
+	}
+
 	.tab[aria-selected="true"] {
 		background-size: 100% 2px;
 	}

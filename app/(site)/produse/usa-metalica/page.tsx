@@ -1,8 +1,5 @@
 import Image from "next/image";
-import { AiOutlineCheck } from "react-icons/ai";
-import Models from "@/components/products/models";
 import ProductPage from "@/components/products/product-page";
-import ProductSection from "@/components/products/product-section";
 import metalicDoors from "@/data/products/metalic-doors";
 import { createMetadata } from "@/lib/metadata";
 
@@ -21,69 +18,94 @@ const benefits = [
 	"Geam cvadruplu stratificat cu protecție termică (opțional sticlă de siguranță laminată)",
 ];
 
+const colors = [
+	{ name: "Alb", className: "bg-white" },
+	{ name: "Gri Antracit", className: "bg-[#212b39] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.28)]" },
+];
+
+const heatTransfer = [
+	{ value: "0,68 W/㎡K", label: "fără sticlă" },
+	{ value: "0,78 W/㎡K", label: "cu sticlă" },
+];
+
 export default function UsaMetalicaPage() {
 	return (
-		<ProductPage title="Ușă Metalică">
-			<section className="grid grid-cols-1 lg:grid-cols-10 gap-10 section-spacing">
-				<div className="col-span-1 lg:col-span-3 my-auto space-y-5">
-					{benefits.map((e, i) => (
-						<div className="flex items-center space-x-2" key={i}>
-							<div className="bg-charcoal text-khaki rounded-full p-2">
-								<AiOutlineCheck />
-							</div>
+		<ProductPage title="Ușă Metalică" endsGrey>
+			<section className="section bg-white">
+				<div className="wrap grid items-center gap-x-8 gap-y-12 lg:grid-cols-12">
+					{/* The numbers match the ones drawn on the picture. */}
+					<ol className="flex flex-col gap-7 lg:col-span-6">
+						{benefits.map((benefit, index) => (
+							<li className="grid grid-cols-[72px_minmax(0,1fr)] items-baseline" key={benefit}>
+								<span className="font-display text-[26px] leading-none text-gold-dark">0{index + 1}</span>
+								<span className="text-balance text-[23px] leading-[1.4]">{benefit}</span>
+							</li>
+						))}
+					</ol>
 
-							<p>{e}</p>
-						</div>
-					))}
-				</div>
-
-				<div className="col-span-1 lg:col-span-4 max-lg:order-first">
-					<Image
-						src="/images/products/usa-metalica/profile.webp"
-						alt="Profil Usa Metalica"
-						height={496}
-						width={496}
-						className="max-h-96 w-full object-contain"
-						unoptimized
-					/>
-				</div>
-
-				<div className="col-span-1 lg:col-span-3 max-lg:flex max-lg:flex-col max-lg:items-center space-y-10 my-auto">
-					<div className="font-cinzel">
-						<p className="text-2xl mb-5">Culori disponibile</p>
-						<div className="flex items-center max-lg:justify-center gap-8">
-							<div>
-								<div className="card bg-white h-10 w-10 mx-auto mb-4" />
-								<p className="uppercase text-lg text-center">Alb</p>
-							</div>
-
-							<div>
-								<div className="card bg-gray-800 h-10 w-10 mx-auto mb-4" />
-								<p className="uppercase text-lg text-center">Gri Antracit</p>
-							</div>
-						</div>
-					</div>
-
-					<div>
-						<p className="font-cinzel text-2xl mb-5">Coeficient de Transfer Termic</p>
-						<div className="flex items-center max-lg:justify-center gap-8">
-							<div className="text-center">
-								<p className="text-lg">0,68 W/㎡K</p>
-								<p>fără sticlă</p>
-							</div>
-
-							<div className="text-center">
-								<p className="text-lg">0,78 W/㎡K</p>
-								<p>cu sticlă</p>
-							</div>
-						</div>
+					<div className="max-lg:order-first lg:col-span-5 lg:col-start-8">
+						<Image
+							src="/images/products/usa-metalica/profile.webp"
+							alt="Profil Usa Metalica"
+							width={437}
+							height={568}
+							className="mx-auto h-auto w-full max-w-[437px]"
+							preload
+						/>
 					</div>
 				</div>
 			</section>
 
-			<ProductSection title="Modele Ușă Metalică">
-				<Models data={metalicDoors} productName="Ușă Metalică" />
-			</ProductSection>
+			<section className="bg-navy-light py-[clamp(56px,5.6vw,80px)] text-white">
+				<div className="wrap grid gap-x-8 gap-y-12 lg:grid-cols-2">
+					<div>
+						<h2 className="title-2 mb-7 !text-[clamp(24px,2.1vw,30px)]">Culori disponibile</h2>
+						<ul className="flex gap-6">
+							{colors.map(({ name, className }) => (
+								<li className="flex-[0_1_200px]" key={name}>
+									<span className={`mb-3 block h-28 ${className}`} />
+									<span className="block font-display text-lg leading-[1.3]">{name}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+
+					<div>
+						<h2 className="title-2 mb-7 !text-[clamp(24px,2.1vw,30px)]">Coeficient de Transfer Termic</h2>
+						<ul className="flex flex-wrap gap-x-14 gap-y-6">
+							{heatTransfer.map(({ value, label }) => (
+								<li key={label}>
+									<span className="block whitespace-nowrap font-display text-[clamp(32px,3.05vw,44px)] leading-[1.15] text-gold">
+										{value}
+									</span>
+									<span className="mt-2 block text-xl text-white/[0.86]">{label}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section className="section bg-mist">
+				<div className="wrap">
+					<h2 className="title-2 mb-[clamp(40px,4.45vw,56px)]">Modele Ușă Metalică</h2>
+					<ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-5">
+						{metalicDoors.map(({ source, name }) => (
+							<li key={name}>
+								<span className="photo mb-3.5 aspect-[300/568]">
+									<Image
+										src={source}
+										alt={`Ușă Metalică ${name}`}
+										sizes="(min-width: 1001px) 224px, (min-width: 641px) 33vw, 50vw"
+										fill
+									/>
+								</span>
+								<span className="block font-display text-lg leading-[1.3]">{name}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
 		</ProductPage>
 	);
 }

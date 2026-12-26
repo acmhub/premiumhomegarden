@@ -1,70 +1,101 @@
-import { AiOutlineCheck, AiOutlinePlus } from "react-icons/ai";
 import Image from "next/image";
-import ProductSection from "./product-section";
+
+const openings = [
+	{ label: "Deschidere Batantă", path: "M10 6H54V58H10ZM54 6L10 32L54 58" },
+	{ label: "Deschidere Basculantă", path: "M10 6H54V58H10ZM10 58L32 6L54 58" },
+	{ label: "Deschidere Oscilo-basculantă", path: "M10 6H54V58H10ZM54 6L10 32L54 58M10 58L32 6L54 58" },
+	{ label: "Deschidere Glisantă", path: "M4 10H60V54H4ZM32 10V54M12 32H25M20 27l5 5-5 5M52 32H39M44 27l-5 5 5 5" },
+];
+
+const checkMark = "M4 12.5l5.5 5.5L20 7";
+const plusSign = "M12 5V19M5 12H19";
 
 const benefits = [
-	"Mâner Secustik",
-	"Piesă contra acționării greșite",
-	"Batare pe Orizontală",
-	"Balamale Antiflambaj",
-	"Balamale 3D IQ+ (160kg)",
-	"Confort termic și izolare eficientă",
-	"Microventilație",
+	{ label: "Mâner Secustik", mark: checkMark },
+	{ label: "Piesă contra acționării greșite", mark: checkMark },
+	{ label: "Batare pe Orizontală", mark: checkMark },
+	{ label: "Balamale Antiflambaj", mark: checkMark },
+	{ label: "Balamale 3D IQ+ (160kg)", mark: checkMark },
+	{ label: "Confort termic și izolare eficientă", mark: checkMark },
+	{ label: "Microventilație", mark: checkMark },
+	{ label: "Multe altele", mark: plusSign },
 ];
 
 export default function Hardware() {
 	return (
-		<ProductSection title="Feronerie">
-			<div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 max-lg:mb-10 -mt-20">
-				<div className="space-y-4 my-auto">
-					<p>
-						Descoperă o gamă variată de sisteme de feronerie și deschideri de calitate superioară, concepute
-						pentru a-ți îmbunătăți experiența în spațiul tău. Oferind soluții inovatoare pentru uși,
-						ferestre și mobilier, sistemele noastre sunt perfect adaptate nevoilor tale.
-					</p>
-					<p>
-						Alege fiabilitatea, securitatea și eleganța pe care le oferă feroneria noastră și transformă-ți
-						locuința într-un mediu funcțional și estetic plăcut.
-					</p>
-				</div>
-
-				<div className="relative h-[500px] max-lg:order-first">
-					<div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 h-full w-full flex flex-col items-center justify-center z-10">
-						<p className="bg-gunmetal text-white rounded-full mr-[10%] px-2 mb-8 py-1">
-							Deschidere Batantă
+		<section className="section bg-mist">
+			<div className="wrap">
+				<div className="grid items-center gap-x-8 gap-y-12 lg:grid-cols-3">
+					<div>
+						<h2 className="title-2 mb-6">Feronerie</h2>
+						<p className="copy">
+							Descoperă o gamă variată de sisteme de feronerie și deschideri de calitate superioară,
+							concepute pentru a-ți îmbunătăți experiența în spațiul tău. Oferind soluții inovatoare
+							pentru uși, ferestre și mobilier, sistemele noastre sunt perfect adaptate nevoilor tale.
 						</p>
-						<p className="bg-gunmetal text-white rounded-full ml-[33%] px-2 mb-12 py-1">
-							Deschidere Basculantă
+						<p className="copy">
+							Alege fiabilitatea, securitatea și eleganța pe care le oferă feroneria noastră și
+							transformă-ți locuința într-un mediu funcțional și estetic plăcut.
 						</p>
-						<p className="bg-gunmetal text-white rounded-full mr-[25%] px-2 mb-8 py-1">
-							Deschidere Oscilo-basculantă
-						</p>
-						<p className="bg-gunmetal text-white rounded-full ml-[45%] px-2 py-1">Deschidere Glisantă</p>
 					</div>
 
-					<Image
-						src="/images/fillers/animated-window.gif"
-						alt="Deschidere Fereastra"
-						className="object-contain"
-						fill
-						unoptimized
-					/>
-				</div>
-			</div>
-
-			<div className="flex max-sm:flex-col max-sm:items-start max-sm:justify-start items-center justify-center flex-wrap gap-x-8 gap-y-4">
-				{benefits.map((e) => (
-					<div className="flex items-center gap-2" key={e}>
-						<AiOutlineCheck className="bg-khaki shrink-0 text-white h-5 w-5 rounded-full p-1" />
-						<p className="font-cinzel text-lg">{e}</p>
+					{/* The window takes up only part of the square picture, so it is enlarged inside its frame. */}
+					<div className="relative mx-auto aspect-[384/444] w-[280px] overflow-clip sm:w-[min(100%,384px)]">
+						<Image
+							src="/images/fillers/animated-window.gif"
+							alt="Deschidere Fereastra"
+							className="object-cover [scale:1.12] motion-reduce:hidden"
+							fill
+							unoptimized
+						/>
+						<Image
+							src="/images/fillers/window-still.webp"
+							alt="Deschidere Fereastra"
+							className="hidden object-cover [scale:1.12] motion-reduce:block"
+							fill
+							unoptimized
+						/>
 					</div>
-				))}
 
-				<div className="flex items-center gap-2">
-					<AiOutlinePlus className="bg-gunmetal shrink-0 text-white h-5 w-5 rounded-full p-1" />
-					<p className="font-cinzel text-lg">Multe altele</p>
+					<ul className="flex flex-col gap-5">
+						{openings.map(({ label, path }) => (
+							<li className="flex items-center gap-5 font-display text-xl leading-[1.3]" key={label}>
+								<svg
+									aria-hidden="true"
+									className="flex-none stroke-gold-dark"
+									width="64"
+									height="64"
+									viewBox="0 0 64 64"
+									fill="none"
+									strokeWidth="1.25"
+								>
+									<path d={path} />
+								</svg>
+								{label}
+							</li>
+						))}
+					</ul>
 				</div>
+
+				<ul className="mt-[clamp(48px,4.45vw,64px)] grid grid-cols-2 gap-x-4 gap-y-[18px] max-sm:text-lg sm:gap-x-8 sm:gap-y-5 lg:grid-cols-4">
+					{benefits.map(({ label, mark }) => (
+						<li className="flex items-start gap-3 font-medium !leading-[1.4]" key={label}>
+							<svg
+								aria-hidden="true"
+								className="mt-0.5 flex-none stroke-gold-dark"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								strokeWidth="1.5"
+							>
+								<path d={mark} />
+							</svg>
+							{label}
+						</li>
+					))}
+				</ul>
 			</div>
-		</ProductSection>
+		</section>
 	);
 }

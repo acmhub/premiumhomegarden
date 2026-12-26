@@ -16,10 +16,10 @@ export default function ColorPaletteButtons() {
 	const [openPalette, setOpenPalette] = useState<(typeof palettes)[number] | null>(null);
 
 	return (
-		<div className="flex items-center justify-center flex-wrap gap-5">
+		<div className="mt-8 flex flex-wrap gap-4">
 			{palettes.map((item) => (
 				<button
-					className="relative button button-khaki text-center text-xs font-cinzel whitespace-nowrap flex-1"
+					className="btn btn-navy max-sm:flex-1"
 					type="button"
 					aria-haspopup="dialog"
 					onClick={() => setOpenPalette(item)}

@@ -1,55 +1,83 @@
 "use client";
 
-import { useState } from "react";
-import { m } from "framer-motion";
-import LineSeparator from "@/components/ui/line-separator";
-import { useTabUnderline } from "@/hooks/use-tab-underline";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
 import type { CustomisationCategory } from "@/types";
 
-export default function Customisation({ data }: { data: CustomisationCategory[] }) {
+interface CustomisationProps {
+	data: CustomisationCategory[];
+	/** On navy with white tiles, instead of on white with grey tiles. */
+	dark?: boolean;
+}
+
+export default function Customisation({ data, dark = false }: CustomisationProps) {
 	const [activeTab, setActiveTab] = useState(0);
-	const { registerTab, underline, moveUnderline, resetUnderline } = useTabUnderline<HTMLButtonElement>(activeTab);
+	const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+	const baseId = useId();
+
+	const handleKeyDown = (event: KeyboardEvent) => {
+		const lastTab = data.length - 1;
+		const targets: Record<string, number> = {
+			ArrowLeft: activeTab === 0 ? lastTab : activeTab - 1,
+			ArrowRight: activeTab === lastTab ? 0 : activeTab + 1,
+			Home: 0,
+			End: lastTab,
+		};
+		const target = targets[event.key];
+		if (target === undefined) return;
+
+		event.preventDefault();
+		setActiveTab(target);
+		tabsRef.current[target]?.focus();
+	};
 
 	return (
-		<section className="container section-spacing">
-			<h2 className="text-center">Personalizare</h2>
-			<LineSeparator />
+		<section className={`section ${dark ? "on-dark bg-navy-light text-white" : "bg-white"}`}>
+			<div className="wrap">
+				<h2 className="title-2 mb-8">Personalizare</h2>
 
-			<div className="relative flex items-center justify-center w-fit mx-auto gap-1 mb-5">
-				{data.map(({ label }, index) => (
-					<button
-						ref={(element) => registerTab(index, element)}
-						className="relative text-left text-sm xl:text-base cursor-pointer px-4 py-1.5 z-10"
-						type="button"
-						aria-pressed={index === activeTab}
-						onMouseOver={() => moveUnderline(index)}
-						onMouseLeave={resetUnderline}
-						onClick={() => setActiveTab(index)}
-						key={label}
+				<div className="mb-10 flex flex-wrap" role="tablist" aria-label="Personalizare" onKeyDown={handleKeyDown}>
+					{data.map(({ label }, index) => (
+						<button
+							className="tab"
+							type="button"
+							role="tab"
+							id={`${baseId}-tab-${index}`}
+							aria-selected={index === activeTab}
+							aria-controls={`${baseId}-panel`}
+							tabIndex={index === activeTab ? 0 : -1}
+							onClick={() => setActiveTab(index)}
+							ref={(element) => {
+								tabsRef.current[index] = element;
+							}}
+							key={label}
+						>
+							{label}
+						</button>
+					))}
+				</div>
+
+				<div role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${activeTab}`}>
+					<ul
+						className="grid animate-[fade_.3s_ease] grid-cols-2 gap-x-4 gap-y-7 text-[19px] leading-[1.4] lg:grid-cols-4 lg:gap-8"
+						key={activeTab}
 					>
-						{label}
-					</button>
-				))}
-
-				<m.span
-					className="absolute bottom-0 block h-px bg-khaki transition-all pointer-events-none rounded duration-300 z-0"
-					animate={underline}
-					transition={{ ease: "easeInOut" }}
-				/>
-			</div>
-
-			<div className="max-lg:grid max-lg:grid-cols-2 lg:flex max-lg:items-center lg:items-start lg:flex-wrap lg:justify-center gap-5">
-				{data[activeTab].items.map(({ source, label }) => (
-					<div className="block" key={label}>
-						{/* eslint-disable-next-line @next/next/no-img-element -- sized by its own dimensions */}
-						<img
-							src={source}
-							alt={label}
-							className="max-h-60 w-fit lg:max-w-xs rounded object-contain mx-auto p-0"
-						/>
-						<p className="text-center lg:text-xl mt-2.5">{label}</p>
-					</div>
-				))}
+						{data[activeTab].items.map(({ source, label }) => (
+							<li key={label}>
+								<span className={`relative mb-3 block aspect-[4/3] ${dark ? "bg-white" : "bg-mist"}`}>
+									<Image
+										src={source}
+										alt={label}
+										className="object-contain"
+										sizes="(min-width: 1001px) 286px, 50vw"
+										fill
+									/>
+								</span>
+								{label}
+							</li>
+						))}
+					</ul>
+				</div>
 			</div>
 		</section>
 	);

@@ -1,5 +1,6 @@
+import Descriptions from "@/components/products/descriptions";
 import ProductPage from "@/components/products/product-page";
-import Variants from "@/components/products/variants";
+import Photo from "@/components/ui/photo";
 import glass from "@/data/products/glass";
 import { createMetadata } from "@/lib/metadata";
 
@@ -13,7 +14,30 @@ export const metadata = createMetadata({
 export default function SticlaPage() {
 	return (
 		<ProductPage title="Sticlă">
-			<Variants data={glass} />
+			<section className="section bg-white">
+				<div className="wrap grid gap-x-12 gap-y-[52px] sm:gap-y-16 lg:grid-cols-2">
+					{glass.map(({ source, title, descriptions }, index) => (
+						<article
+							className="grid items-start gap-5 sm:grid-cols-[248px_minmax(0,1fr)] sm:gap-7"
+							key={title}
+						>
+							<Photo
+								src={source}
+								alt={title}
+								sizes="(min-width: 641px) 372px, 100vw"
+								className="aspect-[3/2] sm:aspect-square"
+								imageClassName="[scale:1.06]"
+								preload={index === 0}
+								settle={index > 1}
+							/>
+							<div>
+								<h2 className="title-3 mb-2.5 text-balance !text-2xl">{title}</h2>
+								<Descriptions paragraphs={descriptions} />
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
 		</ProductPage>
 	);
 }

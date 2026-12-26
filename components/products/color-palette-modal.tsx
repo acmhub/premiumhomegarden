@@ -13,40 +13,29 @@ interface ColorPaletteModalProps {
 	onClose: () => void;
 }
 
-function Swatch({ name, children }: { name: string; children: React.ReactNode }) {
-	return (
-		<div>
-			{children}
-			<p className="bg-white text-sm max-sm:w-full max-sm:text-center px-2 py-1">{name}</p>
-		</div>
-	);
-}
-
 export default function ColorPaletteModal({ palette, title, onClose }: ColorPaletteModalProps) {
 	return (
 		<Modal title={title} onClose={onClose}>
-			<div className="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-neutral-100 p-2">
+			<ul className="grid grid-cols-[repeat(auto-fill,minmax(132px,1fr))] gap-x-4 gap-y-5 text-[17px] leading-[1.35]">
 				{palette === "wood"
 					? woodImitationColors.map(({ source, name }) => (
-							<Swatch name={name} key={name}>
-								<div className="relative h-40 w-full">
-									<Image
-										src={source}
-										alt={name}
-										width={256}
-										height={256}
-										className="h-full w-full"
-										unoptimized
-									/>
-								</div>
-							</Swatch>
+							<li key={name}>
+								<span className="photo mb-2 aspect-[3/2]">
+									<Image src={source} alt="" sizes="180px" fill />
+								</span>
+								{name}
+							</li>
 						))
 					: ralColors.map(({ hex, name }) => (
-							<Swatch name={name} key={name}>
-								<div className="relative h-40 w-full" style={{ backgroundColor: hex }} />
-							</Swatch>
+							<li key={name}>
+								<span
+									className="mb-2 block aspect-[3/2] shadow-[inset_0_0_0_1px_rgb(35_38_58/0.08)]"
+									style={{ backgroundColor: hex }}
+								/>
+								{name}
+							</li>
 						))}
-			</div>
+			</ul>
 		</Modal>
 	);
 }

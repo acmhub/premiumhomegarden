@@ -1,11 +1,11 @@
 import Colors from "@/components/products/colors";
-import Constructive from "@/components/products/constructive";
 import Glass from "@/components/products/glass";
 import Hardware from "@/components/products/hardware";
+import IntroCarousel from "@/components/products/intro-carousel";
 import ProductPage from "@/components/products/product-page";
-import Profiles from "@/components/products/profiles";
-import { pvcSystems } from "@/data/products/profiles";
+import Systems from "@/components/products/systems";
 import { pvcVariants } from "@/data/products/joinery-variants";
+import { pvcSystems } from "@/data/products/profiles";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
@@ -15,13 +15,13 @@ export const metadata = createMetadata({
 	canonical: "/produse/tamplarie-pvc",
 });
 
+const crops = ["object-[60%_50%]", "object-center", "object-[60%_50%]"];
+
 export default function TamplariePVCPage() {
 	return (
-		<ProductPage title="Tâmplărie PVC">
-			<Constructive data={pvcVariants} />
-
-			<Profiles data={pvcSystems} start="bluEvolution 73" />
-
+		<ProductPage title="Tâmplărie PVC" endsGrey>
+			<IntroCarousel data={pvcVariants} crops={crops} />
+			<Systems data={pvcSystems} start="K-600" />
 			<Hardware />
 			<Glass />
 			<Colors />
