@@ -1,116 +1,173 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import NavLinks from "./nav-links";
-import NavToggle from "./nav-toggle";
+import { navRoutes, PRODUCTS_PATH } from "@/data/routes";
+import { useClickAway } from "@/hooks/use-click-away";
+import { useSlidingUnderline } from "@/hooks/use-sliding-underline";
+import Logo from "./logo";
+import ProductsDropdown from "./products-dropdown";
 
-interface NavigationProps {
-	/** Shown after the links: the offer button, and the contact details on small screens. */
-	children: React.ReactNode;
-}
+type Menu = "products" | "mobile";
 
-const HIDE_AFTER_PX = 1000;
+const PRODUCTS_MENU_ID = "products-menu";
+const MOBILE_MENU_ID = "mobile-menu";
 
-export default function Navigation({ children }: NavigationProps) {
+const isCurrent = (path: string, pathname: string) =>
+	path === PRODUCTS_PATH ? pathname.startsWith(path) : pathname === path;
+
+export default function Navigation() {
 	const pathname = usePathname();
+	const headerRef = useRef<HTMLElement>(null);
+	const productsButtonRef = useRef<HTMLButtonElement>(null);
+	const mobileButtonRef = useRef<HTMLButtonElement>(null);
+	const { rowRef, underlineRef, moveUnderline, resetUnderline } = useSlidingUnderline(pathname);
 
-	// Remounting per page closes any open menu and resets the scroll state after a navigation.
-	return (
-		<NavigationBar pathname={pathname} key={pathname}>
-			{children}
-		</NavigationBar>
-	);
-}
+	// A menu belongs to the page it was opened on, so navigating closes it.
+	const [opened, setOpened] = useState<{ menu: Menu; pathname: string } | null>(null);
+	const openMenu = opened?.pathname === pathname ? opened.menu : null;
+	const isProductsOpen = openMenu === "products";
+	const isMobileOpen = openMenu === "mobile";
 
-function NavigationBar({ pathname, children }: NavigationProps & { pathname: string }) {
-	const lastScrollTop = useRef(0);
-	const [isVisible, setIsVisible] = useState(true);
-	const [isScrolled, setIsScrolled] = useState(false);
-	const [isAtTop, setIsAtTop] = useState(true);
-	const [isMenuOpen, setIsMenuOpen] = useState(false);
+	const toggle = (menu: Menu) => setOpened(openMenu === menu ? null : { menu, pathname });
+	const close = () => setOpened(null);
 
-	useEffect(() => {
-		const handleScroll = () => {
-			const { scrollY } = window;
-			const hasScrolled = scrollY > 1;
+	useClickAway(headerRef, close);
 
-			setIsScrolled(hasScrolled);
-			setIsAtTop(!hasScrolled);
+	const handleKeyDown = (event: KeyboardEvent) => {
+		if (event.key !== "Escape" || !openMenu) return;
 
-			if (scrollY <= HIDE_AFTER_PX || scrollY < lastScrollTop.current) {
-				setIsVisible(true);
-			} else if (scrollY > lastScrollTop.current) {
-				setIsVisible(false);
-			}
-
-			lastScrollTop.current = scrollY;
-		};
-
-		// The scroll position is unknown during server rendering, and may be restored before this mounts.
-		// eslint-disable-next-line react-hooks/set-state-in-effect
-		setIsScrolled(window.scrollY > 1);
-
-		window.addEventListener("scroll", handleScroll, { passive: true });
-		return () => window.removeEventListener("scroll", handleScroll);
-	}, []);
-
-	useEffect(() => {
-		document.body.classList.toggle("no-scroll", isMenuOpen);
-		return () => document.body.classList.remove("no-scroll");
-	}, [isMenuOpen]);
-
-	const toggleMenu = () => {
-		// The open menu needs the solid bar behind it, even at the top of the page.
-		setIsScrolled(!isMenuOpen || window.scrollY >= 100);
-		setIsMenuOpen(!isMenuOpen);
+		// The focused link is about to disappear, so the focus goes back to the button that opened the menu.
+		(isProductsOpen ? productsButtonRef : mobileButtonRef).current?.focus();
+		close();
 	};
 
-	const linkColor = pathname === "/" && isAtTop ? "lg:text-white" : "text-black";
+	const underlineHandlers = {
+		onMouseEnter: moveUnderline,
+		onFocus: moveUnderline,
+		onBlur: resetUnderline,
+	};
 
 	return (
-		<div
-			className={`
-				fixed top-0 left-0 w-full transition-all duration-200 py-2.5 lg:px-4 z-50
-				${isMenuOpen ? "bg-transparent shadow-none" : ""}
-				${
-					isVisible && !isScrolled
-						? "translate-y-12"
-						: isScrolled && isVisible
-							? "bg-white shadow-md translate-y-0"
-							: "-translate-y-full opacity-0"
-				}
-			`}
-			id="navigation"
-		>
-			<nav className="container flex items-center justify-between">
+		<header className="sticky top-0 z-10 -mb-px bg-navy text-white" onKeyDown={handleKeyDown} ref={headerRef}>
+			<nav aria-label="Principal" className="wrap flex h-[88px] items-center gap-14">
 				<Link
 					href="/"
-					aria-label="Acasă"
-					className={`relative block h-12 w-12 transition-all lg:mr-2.5 ${isScrolled ? "" : "lg:h-16 lg:w-16"}`}
+					aria-label="Home & Garden Premium Solutions, acasă"
+					className="flex-none"
+					onClick={close}
 				>
-					<Image src="/images/logo.svg" alt="" height={64} width={64} className="object-contain" />
+					<Logo size="header" />
 				</Link>
 
-				<div
-					className={`
-						${
-							isMenuOpen
-								? "max-lg:absolute max-lg:top-full max-lg:left-0 max-lg:h-[calc(100vh_-_4.28rem)] max-lg:bg-white max-lg:w-full max-lg:p-8 max-lg:pb-40 overflow-y-auto max-lg:border-t max-lg:border-zinc-300"
-								: "max-lg:hidden"
-						}
-						flex flex-col lg:flex-row grow lg:items-center lg:justify-between lg:p-0 lg:pl-6
-					`}
-					id="navigation-menu"
-				>
-					<NavLinks pathname={pathname} linkColor={linkColor} />
-					{children}
+				<div className="relative hidden items-center gap-8 nav:flex" onMouseLeave={resetUnderline} ref={rowRef}>
+					{navRoutes.map(({ path, label, productGroups }) => {
+						const current = isCurrent(path, pathname);
+						const className = `nav-item ${current ? "is-current" : ""}`;
+
+						return productGroups ? (
+							<button
+								type="button"
+								className={className}
+								data-current={current || undefined}
+								aria-expanded={isProductsOpen}
+								aria-controls={isProductsOpen ? PRODUCTS_MENU_ID : undefined}
+								onClick={() => toggle("products")}
+								ref={productsButtonRef}
+								key={path}
+								{...underlineHandlers}
+							>
+								{label}
+								<svg
+									aria-hidden="true"
+									className={`stroke-gold transition-transform duration-[350ms] ease-glide ${isProductsOpen ? "rotate-180" : ""}`}
+									width="10"
+									height="6"
+									viewBox="0 0 10 6"
+									fill="none"
+									strokeWidth="1.3"
+								>
+									<path d="M1 1l4 4 4-4" />
+								</svg>
+							</button>
+						) : (
+							<Link
+								href={path}
+								className={className}
+								data-current={current || undefined}
+								aria-current={current ? "page" : undefined}
+								onClick={close}
+								key={path}
+								{...underlineHandlers}
+							>
+								{label}
+							</Link>
+						);
+					})}
+					<span className="nav-underline" aria-hidden="true" ref={underlineRef} />
 				</div>
 
-				<NavToggle isOpen={isMenuOpen} onToggle={toggleMenu} />
+				<Link
+					href="/contact"
+					className="btn btn-gold ml-auto hidden min-h-[46px] px-[26px] nav:inline-flex"
+					onClick={close}
+				>
+					Solicită ofertă
+				</Link>
+
+				<button
+					type="button"
+					aria-label="Meniu"
+					aria-expanded={isMobileOpen}
+					aria-controls={isMobileOpen ? MOBILE_MENU_ID : undefined}
+					className="ml-auto inline-flex h-12 w-12 items-center justify-end nav:hidden"
+					onClick={() => toggle("mobile")}
+					ref={mobileButtonRef}
+				>
+					<svg
+						aria-hidden="true"
+						className={`burger stroke-gold ${isMobileOpen ? "is-open" : ""}`}
+						width="28"
+						height="20"
+						viewBox="0 0 28 20"
+						fill="none"
+						strokeWidth="1.5"
+					>
+						<path d="M0 2h28" />
+						<path d="M0 10h28" />
+						<path d="M0 18h28" />
+					</svg>
+				</button>
 			</nav>
-		</div>
+
+			{isProductsOpen && <ProductsDropdown id={PRODUCTS_MENU_ID} onNavigate={close} />}
+
+			{isMobileOpen && (
+				<div
+					className="panel-drop absolute inset-x-0 top-[88px] flex max-h-[calc(100dvh-88px)] flex-col overflow-y-auto bg-ink px-5 pb-8 pt-3 nav:hidden"
+					id={MOBILE_MENU_ID}
+				>
+					{navRoutes.map(({ path, label }) => {
+						const current = isCurrent(path, pathname);
+
+						return (
+							<Link
+								href={path}
+								className={`py-[15px] font-display text-xl leading-[1.2] ${current ? "text-gold-light" : ""}`}
+								aria-current={pathname === path ? "page" : undefined}
+								onClick={close}
+								key={path}
+							>
+								{label}
+							</Link>
+						);
+					})}
+					<Link href="/contact" className="btn btn-gold mt-4 flex-none" onClick={close}>
+						Solicită ofertă
+					</Link>
+				</div>
+			)}
+		</header>
 	);
 }

@@ -3,7 +3,6 @@ import type { IconType } from "react-icons";
 export interface ProductLink {
 	path: string;
 	label: string;
-	icon: string;
 	highlight: string;
 }
 

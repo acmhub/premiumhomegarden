@@ -10,7 +10,7 @@ export default function Toaster() {
 			position="bottom-right"
 			autoClose={5000}
 			theme="light"
-			toastClassName="text-sm"
+			toastClassName="!rounded-none !font-sans !text-[17px] !text-ink"
 			limit={5}
 			newestOnTop
 			hideProgressBar

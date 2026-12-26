@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useEffectEvent, useId, useRef } from "react";
+import { useEffect, useEffectEvent, useId, useRef, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
-import { AiOutlineClose } from "react-icons/ai";
-import { useClickAway } from "@/hooks/use-click-away";
 
 interface ModalProps {
 	title: string;
@@ -13,18 +11,19 @@ interface ModalProps {
 
 /** Open for as long as it is mounted. Render it only in response to a user action, never on the server. */
 export default function Modal({ title, children, onClose }: ModalProps) {
-	const dialogRef = useRef<HTMLDivElement>(null);
+	const closeButtonRef = useRef<HTMLButtonElement>(null);
+	const contentRef = useRef<HTMLDivElement>(null);
 	const titleId = useId();
 
-	const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
+	const handleEscape = useEffectEvent((event: globalThis.KeyboardEvent) => {
 		if (event.key === "Escape") onClose();
 	});
 
 	useEffect(() => {
 		const previouslyFocused = document.activeElement;
-		const listener = (event: KeyboardEvent) => handleKeyDown(event);
+		const listener = (event: globalThis.KeyboardEvent) => handleEscape(event);
 
-		dialogRef.current?.focus({ preventScroll: true });
+		closeButtonRef.current?.focus({ preventScroll: true });
 		document.body.classList.add("no-scroll");
 		document.addEventListener("keydown", listener);
 
@@ -35,31 +34,64 @@ export default function Modal({ title, children, onClose }: ModalProps) {
 		};
 	}, []);
 
-	useClickAway(dialogRef, onClose);
+	/** The dialog has two stops, the close button and the scrollable content; Tab moves between them only. */
+	const handleTab = (event: KeyboardEvent) => {
+		if (event.key !== "Tab") return;
+
+		event.preventDefault();
+		const isOnButton = document.activeElement === closeButtonRef.current;
+		(isOnButton ? contentRef : closeButtonRef).current?.focus();
+	};
 
 	return createPortal(
-		<>
-			<div className="fixed top-0 left-0 h-screen w-screen bg-black/20 pointer-events-none z-[60]" />
+		<div
+			className="fixed inset-0 z-50 flex animate-[fade_.25s_ease] items-center justify-center p-6"
+			onKeyDown={handleTab}
+		>
+			<button
+				type="button"
+				tabIndex={-1}
+				aria-label="Închide"
+				className="absolute inset-0 bg-ink/[0.72]"
+				onClick={onClose}
+			/>
 
 			<div
-				className="fixed top-1/2 left-1/2 h-fit w-max -translate-y-1/2 -translate-x-1/2 card divide-y p-0 z-[61] outline-none"
+				className="relative flex max-h-[min(760px,100%)] w-[min(1080px,100%)] flex-col bg-white"
 				role="dialog"
+				aria-modal="true"
 				aria-labelledby={titleId}
-				tabIndex={-1}
-				ref={dialogRef}
 			>
-				<div className="flex items-center justify-between p-2.5">
-					<p className="font-cinzel text-lg" id={titleId}>
+				<div className="flex items-center justify-between gap-4 bg-navy py-3 pl-7 pr-3 text-white">
+					<h2 className="title-3 !font-normal" id={titleId}>
 						{title}
-					</p>
-					<button className="block w-fit ml-auto" type="button" aria-label="Închide" onClick={onClose}>
-						<AiOutlineClose className="h-6 w-6" />
+					</h2>
+					<button
+						type="button"
+						aria-label="Închide"
+						className="arrow !border-transparent"
+						onClick={onClose}
+						ref={closeButtonRef}
+					>
+						<svg
+							aria-hidden="true"
+							className="stroke-gold"
+							width="18"
+							height="18"
+							viewBox="0 0 18 18"
+							fill="none"
+							strokeWidth="1.5"
+						>
+							<path d="M1 1L17 17M17 1L1 17" />
+						</svg>
 					</button>
 				</div>
 
-				<div className="max-h-[80vh] w-max max-w-[90vw] lg:max-w-5xl overflow-y-auto">{children}</div>
+				<div className="overflow-y-auto overscroll-contain p-7" tabIndex={0} ref={contentRef}>
+					{children}
+				</div>
 			</div>
-		</>,
+		</div>,
 		document.body
 	);
 }

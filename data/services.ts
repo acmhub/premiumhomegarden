@@ -1,14 +1,7 @@
-import { BiSupport } from "react-icons/bi";
-import { SlBadge } from "react-icons/sl";
-import { TbFileCertificate } from "react-icons/tb";
-import { TfiRulerPencil } from "react-icons/tfi";
-import { TbTruckDelivery } from "react-icons/tb";
-import { RiTeamLine } from "react-icons/ri";
-
 const services = [
 	{
 		image: "/images/fillers/services/consultation.webp",
-		Icon: BiSupport,
+		icon: "M5 7h22v15H15l-6 5v-5H5zM10 12h12M10 17h8",
 		title: "Consultanță",
 		description:
 			"Vă punem la dispoziție o echipă de specialiști gata să vă ghideze pe calea celor mai bune alegeri.",
@@ -17,7 +10,7 @@ const services = [
 	},
 	{
 		image: "/images/fillers/services/quality.webp",
-		Icon: SlBadge,
+		icon: "M16 4a8 8 0 1 1 0 16a8 8 0 0 1 0-16zM11 18.500L9 28l7-4 7 4-2-9.500M12.800 12l2.300 2.300 4.200-4.400",
 		title: "Calitate",
 		description:
 			"Nu doar arhitectura și stilul amenajării interioare și exterioare contează, ci și materialele utilizate, dar mai ales calitatea acestora.",
@@ -26,7 +19,7 @@ const services = [
 	},
 	{
 		image: "/images/fillers/services/collaboration.webp",
-		Icon: TbFileCertificate,
+		icon: "M16 4l10 4v8c0 6-4 10-10 12C10 26 6 22 6 16V8zM11.500 16l3.200 3.200 6-6.400",
 		title: "Garanție",
 		description:
 			"Vă oferim garanție post-vânzare pentru produsele achiziționate și vă rămânem alături pe toată perioada de utilizare a acestora.",
@@ -35,7 +28,7 @@ const services = [
 	},
 	{
 		image: "/images/fillers/services/measurement.webp",
-		Icon: TfiRulerPencil,
+		icon: "M4 11h24v10H4zM8 11v4M12 11v6M16 11v4M20 11v6M24 11v4",
 		title: "Măsurători",
 		description:
 			"Măsuratorile corecte sunt extrem de importante. Noi realizăm această etapă cu cea mai mare atenție, în orice tip de clădire sau încăpere.",
@@ -44,7 +37,7 @@ const services = [
 	},
 	{
 		image: "/images/fillers/services/delivery.webp",
-		Icon: TbTruckDelivery,
+		icon: "M6.500 22H3V8h16v14h-7.500M19 13h5l5 5v4h-2.500M21.500 22H19M6.500 22a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0M21.500 22a2.500 2.500 0 1 0 5 0a2.500 2.500 0 1 0-5 0",
 		title: "Livrare",
 		description:
 			"Ne asigurăm că produsele dorite vor ajunge la destinația aleasă de dumneavoastră în siguranță, conform timpului agreat.",
@@ -53,7 +46,7 @@ const services = [
 	},
 	{
 		image: "/images/fillers/services/fitting.webp",
-		Icon: RiTeamLine,
+		icon: "M20.500 5a6.500 6.500 0 0 0-5.900 9.400L5 24l3 3 9.600-9.600A6.500 6.500 0 0 0 26.700 9.500L22.500 13.200 18.800 9.500z",
 		title: "Montaj",
 		description:
 			"Vă punem la dispoziție echipe specializate și experimentate care dețin cunoștințe tehnice solide și care vor monta produsele alese.",

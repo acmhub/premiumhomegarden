@@ -1,6 +1,6 @@
 import { IoMailOpenOutline } from "react-icons/io5";
 import { HiOutlinePhoneArrowDownLeft } from "react-icons/hi2";
-import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { SiFacebook, SiInstagram, SiWhatsapp } from "react-icons/si";
 import type { SocialLink } from "@/types";
 
 const socials: SocialLink[] = [
@@ -16,17 +16,17 @@ const socials: SocialLink[] = [
 	},
 	{
 		href: "https://www.facebook.com/Premium-Home-Garden-Solutions-107377011425838/",
-		Icon: FaFacebookF,
+		Icon: SiFacebook,
 		label: "Facebook",
 	},
 	{
 		href: "https://www.instagram.com/premium_homeandgarden/",
-		Icon: FaInstagram,
+		Icon: SiInstagram,
 		label: "Instagram",
 	},
 	{
-		href: "http://wa.me/+40767858360",
-		Icon: FaWhatsapp,
+		href: "https://wa.me/40767858360",
+		Icon: SiWhatsapp,
 		label: "Whatsapp",
 	},
 ];

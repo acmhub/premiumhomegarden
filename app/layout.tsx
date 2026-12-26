@@ -1,20 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Maven_Pro } from "next/font/google";
+import { Alegreya, Alegreya_Sans, Cinzel } from "next/font/google";
 import MotionProvider from "@/components/layout/motion-provider";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
 
 const cinzel = Cinzel({
-	weight: "500",
+	weight: ["400", "500"],
 	subsets: ["latin", "latin-ext"],
 	variable: "--font-cinzel",
 });
 
-const maven = Maven_Pro({
+const alegreyaSans = Alegreya_Sans({
+	weight: ["400", "500"],
+	subsets: ["latin", "latin-ext"],
+	variable: "--font-alegreya-sans",
+});
+
+/** Used for the testimonials only. */
+const alegreya = Alegreya({
 	weight: "400",
 	subsets: ["latin", "latin-ext"],
-	variable: "--font-maven",
+	variable: "--font-alegreya",
+	preload: false,
 });
 
 export const metadata: Metadata = {
@@ -40,7 +48,7 @@ export const revalidate = 86400;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="ro" className={`${cinzel.variable} ${maven.variable}`}>
+		<html lang="ro" className={`${cinzel.variable} ${alegreyaSans.variable} ${alegreya.variable}`}>
 			<body>
 				<MotionProvider>{children}</MotionProvider>
 			</body>

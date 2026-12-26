@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { HiOutlineChevronUp } from "react-icons/hi";
+import { prefersReducedMotion } from "@/lib/reduced-motion";
 
 export default function BackToTop() {
 	const lastScrollTop = useRef(0);
@@ -31,7 +31,7 @@ export default function BackToTop() {
 
 	return (
 		<button
-			className={`fixed bottom-5 right-5 bg-gunmetal text-white h-9 w-9 rounded-full transition-all duration-200 ease-in-out cursor-pointer p-1 z-40 ${
+			className={`fixed bottom-5 right-5 z-20 flex h-11 w-11 items-center justify-center border border-gold bg-navy text-gold transition-[opacity,transform,background-color] duration-200 hover:bg-navy-hover ${
 				isVisible
 					? "opacity-100 translate-x-0 pointer-events-auto"
 					: "opacity-0 translate-x-5 pointer-events-none"
@@ -39,9 +39,19 @@ export default function BackToTop() {
 			type="button"
 			aria-label="Înapoi sus"
 			inert={!isVisible}
-			onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+			onClick={() => window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" })}
 		>
-			<HiOutlineChevronUp className="h-full w-full" />
+			<svg
+				aria-hidden="true"
+				width="18"
+				height="10"
+				viewBox="0 0 18 10"
+				fill="none"
+				stroke="currentColor"
+				strokeWidth="1.5"
+			>
+				<path d="M1 9l8-8 8 8" />
+			</svg>
 		</button>
 	);
 }

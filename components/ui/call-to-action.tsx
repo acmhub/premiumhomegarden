@@ -1,31 +1,34 @@
-import Image from "next/image";
 import Link from "next/link";
+import Photo from "./photo";
 
-export default function CallToAction({ addSpacing = false }: { addSpacing?: boolean }) {
+/** Set `white` after a grey section, so that the backgrounds keep alternating. */
+export default function CallToAction({ white = false }: { white?: boolean }) {
 	return (
-		<section className={addSpacing ? "section-spacing" : undefined}>
-			<div className="relative card bg-gradient-to-br from-khaki to-charcoal to-90% text-white overflow-hidden p-0">
-				<Image
-					src="/images/fillers/windowsdoors.webp"
-					alt="Solicita oferta de pret gratuit"
-					className="absolute top-0 left-0 h-full w-full object-cover opacity-5 pointer-events-none z-0"
-					sizes="100vw"
-					fill
-				/>
-				<div className="relative space-y-10 p-10">
-					<h2>
+		<section className={`section ${white ? "bg-white" : "bg-mist"}`}>
+			<div className="wrap grid lg:grid-cols-[5fr_7fr]">
+				<div className="on-dark flex flex-col items-start justify-center bg-navy-light p-[clamp(36px,4.45vw,64px)] text-white">
+					<h2 className="title-2 !text-[clamp(25px,2.1vw,30px)]">
 						Proiectul tău,
-						<br /> prioritatea noastră.
+						<br />
+						prioritatea noastră.
 					</h2>
-					<p className="max-w-lg">
+					<p className="copy mb-8 mt-5">
 						Ai un proiect în minte? Vino cu proiectul casei, afacerii, clădirii tale pentru a discuta în
 						detaliu cu specialiștii noștri.
 					</p>
-
-					<Link href="/contact" className="button button-gunmetal font-cinzel w-fit">
+					<Link href="/contact" className="btn btn-gold">
 						Solicită o ofertă
 					</Link>
 				</div>
+
+				<Photo
+					src="/images/fillers/windowsdoors.webp"
+					alt="Solicita oferta de pret gratuit"
+					sizes="(min-width: 1288px) 723px, (min-width: 1001px) 58vw, 100vw"
+					className="aspect-[3/2] lg:aspect-auto lg:min-h-[420px]"
+					imageClassName="max-lg:[scale:1.12]"
+					settle
+				/>
 			</div>
 		</section>
 	);

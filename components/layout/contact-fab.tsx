@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { AiOutlinePlus } from "react-icons/ai";
 import socials from "@/data/socials";
 import { useClickAway } from "@/hooks/use-click-away";
 
@@ -30,11 +29,11 @@ export default function ContactFab() {
 	useClickAway(containerRef, () => setIsExpanded(false));
 
 	return (
-		<div className="fixed bottom-5 left-5 z-40" ref={containerRef}>
+		<div className="fixed bottom-5 left-5 z-20" ref={containerRef}>
 			<button
-				className={`relative block text-white rounded-full h-9 w-9 transition-all duration-500 cursor-pointer z-20 p-1.5
+				className={`relative z-20 flex h-11 w-11 items-center justify-center border text-[#1F2233] transition-[opacity,transform,background-color,border-color] duration-500
 					${isVisible ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-5 pointer-events-none"}
-					${isExpanded ? "bg-charcoal rotate-[270deg]" : "bg-khaki"}
+					${isExpanded ? "border-gold bg-navy !text-gold" : "border-gold bg-gold hover:border-gold-hover hover:bg-gold-hover"}
 				`}
 				type="button"
 				aria-label="Contact"
@@ -42,10 +41,21 @@ export default function ContactFab() {
 				inert={!isVisible}
 				onClick={() => setIsExpanded((expanded) => !expanded)}
 			>
-				<AiOutlinePlus className="h-full w-full" />
+				<svg
+					aria-hidden="true"
+					className={`transition-transform duration-500 ease-glide ${isExpanded ? "rotate-45" : ""}`}
+					width="18"
+					height="18"
+					viewBox="0 0 18 18"
+					fill="none"
+					stroke="currentColor"
+					strokeWidth="1.5"
+				>
+					<path d="M9 1V17M1 9H17" />
+				</svg>
 			</button>
 
-			<div className="absolute left-0 bottom-full flex flex-col space-y-2.5 mb-2.5">
+			<div className="absolute left-0 bottom-full mb-2 flex flex-col gap-2">
 				<AnimatePresence>
 					{isVisible &&
 						isExpanded &&
@@ -64,10 +74,10 @@ export default function ContactFab() {
 								target="_blank"
 								rel="noopener noreferrer"
 								aria-label={label}
-								className="bg-khaki text-white rounded-full z-10 p-2"
+								className="z-10 flex h-11 w-11 items-center justify-center border border-gold bg-navy text-gold transition-colors hover:bg-navy-hover"
 								key={href}
 							>
-								<Icon className="h-5 w-5" />
+								<Icon className="h-5 w-5" aria-hidden="true" />
 							</m.a>
 						))}
 				</AnimatePresence>
