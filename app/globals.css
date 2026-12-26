@@ -166,11 +166,6 @@
 		@apply hover:text-white;
 	}
 
-	.link-text {
-		@apply text-gold-dark underline;
-		text-underline-offset: 3px;
-	}
-
 	.arrow {
 		display: inline-flex;
 		align-items: center;
