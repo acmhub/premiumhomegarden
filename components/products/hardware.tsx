@@ -43,14 +43,14 @@ export default function Hardware() {
 					<div className="relative mx-auto aspect-[384/444] w-[280px] overflow-clip sm:w-[min(100%,384px)]">
 						<Image
 							src="/images/fillers/animated-window.gif"
-							alt="Deschidere Fereastra"
+							alt="Deschidere Fereastră"
 							className="object-cover [scale:1.12] motion-reduce:hidden"
 							fill
 							unoptimized
 						/>
 						<Image
 							src="/images/fillers/window-still.webp"
-							alt="Deschidere Fereastra"
+							alt="Deschidere Fereastră"
 							className="hidden object-cover [scale:1.12] motion-reduce:block"
 							fill
 							unoptimized

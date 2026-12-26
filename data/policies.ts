@@ -13,7 +13,7 @@ export const cookiePolicy = [
 			"Folosim termenul „cookie”-uri pentru a ne referi la modulele cookie și la tehnologiile similare prin intermediul cărora pot fi colectate sau stocate informații în mod automat.",
 			"Un „Internet Cookie” (termen cunoscut și sub denumirea de „browser cookie” sau „HTTP cookie” ori „cookie”) reprezintă un fișier de mici dimensiuni, format din litere și numere, care va fi stocat pe computerul, terminalul mobil sau pe alte echipamente ale unui utilizator prin intermediul cărora se accesează internetul.",
 			"Cookie-urile sunt instalate prin solicitarea emisă de un web-server către un browser (de ex.: Internet Explorer, Firefox, Chrome). Cookie-urile odată instalate au o durată de existență determinată, rămânând „pasive”, în sensul că nu conțin programe software, viruși sau spyware și nu vor accesa informațiile de pe hard driverul utilizatorului pe al cărui echipament au fost instalate.",
-			"Un cookie este format din: numele cookie-ului si continutul/valoarea acestuia. Din punct de vedere tehnic, doar web-serverul care a trimis cookie-ul îl poate accesa din nou în momentul în care un utilizator se întoarce pe pagina de internet asociată web-serverului respectiv.",
+			"Un cookie este format din: numele cookie-ului și conținutul/valoarea acestuia. Din punct de vedere tehnic, doar web-serverul care a trimis cookie-ul îl poate accesa din nou în momentul în care un utilizator se întoarce pe pagina de internet asociată web-serverului respectiv.",
 		],
 	},
 	{
@@ -31,7 +31,7 @@ export const cookiePolicy = [
 		paragraphs: [
 			"Durata de viață a cookie-urilor poate varia semnificativ, depinzând de scopul pentru care este plasat. Există următoarele categorii de cookie-uri care determină și durata de viață a acestora:",
 			"→ Cookie-uri de sesiune - Un „cookie de sesiune” este un cookie care este șters automat când utilizatorul își închide browserul.",
-			"→ Cookie-uri persistente sau fixe - Un „cookie persistent” sau „fix” este un cookie care rămâne stocat în terminalul utilizatorului până când atinge o anumită dată de expirare (care poate fi în câteva minute, zile sau câțiva ani în viitor) sau până la ștegerea acestuia de către utilizator în orice moment prin intermediul setărilor browserului.",
+			"→ Cookie-uri persistente sau fixe - Un „cookie persistent” sau „fix” este un cookie care rămâne stocat în terminalul utilizatorului până când atinge o anumită dată de expirare (care poate fi în câteva minute, zile sau câțiva ani în viitor) sau până la ștergerea acestuia de către utilizator în orice moment prin intermediul setărilor browserului.",
 		],
 	},
 	{
@@ -58,9 +58,9 @@ export const cookiePolicy = [
 		],
 	},
 	{
-		title: "Particularizarea setările browserului în ceea ce privește cookie-urile",
+		title: "Particularizarea setărilor browserului în ceea ce privește cookie-urile",
 		paragraphs: [
-			"În cazul în care utilizarea cookie-urilor nu este deranjantă iar calculatorul sau echipamentul tehnic utilizat pentru navigarea pe această pagină de internet este folosit doar de către dumneavoastră, pot fi setate termene lungi de expirare pentru stocrarea istoricului de navigare.",
+			"În cazul în care utilizarea cookie-urilor nu este deranjantă iar calculatorul sau echipamentul tehnic utilizat pentru navigarea pe această pagină de internet este folosit doar de către dumneavoastră, pot fi setate termene lungi de expirare pentru stocarea istoricului de navigare.",
 			"În cazul în care calculatorul sau echipamentul tehnic utilizat pentru navigarea pe această pagină de internet este folosit de mai multe persoane, poate fi luată în considerare setarea pentru ștergerea datelor individuale de navigare de fiecare dată când browserul este închis.",
 		],
 	},
@@ -70,7 +70,7 @@ export const cookiePolicy = [
 			"Dezactivarea și refuzul de a primi cookie-uri strict pentru acest website se poate realiza la sfârșitul acestei pagini.",
 			"Utilizatorii își pot configura browserul să respingă fișierele cookie sau să fie acceptate cookie-uri de la o pagină de internet anume.",
 			"Toate browserele moderne oferă posibilitatea de a schimba setările cookie-urilor. Aceste setări pot fi accesate, ca regulă, în secțiunea „opțiuni” sau în meniul de „preferințe” al browserului tău.",
-			"Totuși, refuzarea sau dezactivarea cookie-urilor nu înseamnă că nu veți mai primi publicitate online - ci doar ca aceasta nu va fi adaptată preferințelor și interesele dumneavoastră, evidențiate prin comportamentul de navigare.",
+			"Totuși, refuzarea sau dezactivarea cookie-urilor nu înseamnă că nu veți mai primi publicitate online - ci doar că aceasta nu va fi adaptată preferințelor și intereselor dumneavoastră, evidențiate prin comportamentul de navigare.",
 		],
 	},
 ];
@@ -94,9 +94,9 @@ export const privacyPolicy: { title: string; paragraphs: PolicyParagraph[] }[] =
 		paragraphs: [
 			"Dacă sunteți vizitator al site-ului prelucrăm datele dumneavoastră cu caracter personal astfel:",
 			[
-				"- pentru rezolvarea plângerilor, reclamaţiilor",
-				"- realizarea ofertarii",
-				"- pentru a monitoriza traficul și a îmbunătăţii experiența dumneavoastră oferită pe Site.",
+				"- pentru rezolvarea plângerilor, reclamațiilor",
+				"- realizarea ofertării",
+				"- pentru a monitoriza traficul și a îmbunătăți experiența dumneavoastră oferită pe Site.",
 			],
 			"Furnizarea datelor dumneavoastră în acest scop este voluntară. Refuzul furnizării datelor pentru acest scop nu va avea urmări negative pentru dumneavoastră.",
 		],
@@ -125,7 +125,7 @@ export const privacyPolicy: { title: string; paragraphs: PolicyParagraph[] }[] =
 			[
 				"- dreptul la informare, respectiv dreptul de a primi detalii privind activitățile de prelucrare efectuate, conform celor descrise în prezentul document;",
 				"- dreptul de acces la date, respectiv dreptul de a obține confirmarea cu privire la prelucrarea datelor cu caracter personal, precum și detalii privind activitățile de prelucrare precum modalitatea în care sunt prelucrate datele, scopul în care se face prelucrarea, destinatarii sau categoriile de destinatari ai datelor, etc;",
-				"- dreptul la rectificare, respectiv dreptul de a obține corectarea, fără întârzieri justificate, a datelor cu caracter personal inexacte/ nejustificate, precum și completarea datelor incomplete; Rectificarea/ completarea va fi comunicată fiecărui destinatar la care au fost transmise datele, cu excepția cazului în care acest lucru se dovedește imposibil sau presupune eforturi disproporționate.;",
+				"- dreptul la rectificare, respectiv dreptul de a obține corectarea, fără întârzieri nejustificate, a datelor cu caracter personal inexacte/ nejustificate, precum și completarea datelor incomplete; Rectificarea/ completarea va fi comunicată fiecărui destinatar la care au fost transmise datele, cu excepția cazului în care acest lucru se dovedește imposibil sau presupune eforturi disproporționate.;",
 				"- dreptul la ștergerea datelor, fără întârzieri nejustificate, („dreptul de a fi uitat”):",
 				[
 					"• acestea nu mai sunt necesare pentru îndeplinirea scopurilor pentru care au fost colectate sau prelucrate;",
@@ -133,23 +133,23 @@ export const privacyPolicy: { title: string; paragraphs: PolicyParagraph[] }[] =
 					"• în cazul în care persoana vizată se opune prelucrării și nu există motive legitime care să prevaleze;",
 					"• în cazul în care datele cu caracter personal au fost prelucrate ilegal;",
 					"• în cazul în care datele cu caracter personal trebuie șterse pentru respectarea unei obligații legale;",
-					"• datele cu caracter personal au fost colectate în legătură cu oferirea de servicii ale societății informaționale conform dreptului Uniunii sau al dreptului intern sub incidenta căruia se află operatorul.",
+					"• datele cu caracter personal au fost colectate în legătură cu oferirea de servicii ale societății informaționale conform dreptului Uniunii sau al dreptului intern sub incidența căruia se află operatorul.",
 				],
-				"Este posibil ca, în urma solicitării de ștergere a datelor, să anonimimăm aceste date (lipsindu-le astfel de caracterul personal) și să continuăm în aceste condiții prelucrarea pentru scopuri statistice;",
+				"Este posibil ca, în urma solicitării de ștergere a datelor, să anonimizăm aceste date (lipsindu-le astfel de caracterul personal) și să continuăm în aceste condiții prelucrarea pentru scopuri statistice;",
 				[
 					"• persoana contestă exactitatea datelor, pe o perioadă care ne permite verificarea corectitudinii datelor;",
 					"• prelucrarea este ilegală, iar persoana vizată se opune ștergerii datelor cu caracter personal, solicitând în schimb restricționarea utilizării lor;",
-					"• peratorul nu mai are nevoie de datele cu caracter personal în scopul prelucrării, dar persoana vizată i le solicită pentru constatarea, exercitarea sau apărarea unui drept în instanță; sau",
+					"• operatorul nu mai are nevoie de datele cu caracter personal în scopul prelucrării, dar persoana vizată i le solicită pentru constatarea, exercitarea sau apărarea unui drept în instanță; sau",
 					"• persoana vizată s-a opus prelucrării (altele decât cele de marketing direct), pentru intervalul de timp în care se verifică dacă drepturile legitime ale operatorului prevalează asupra celor ale persoanei vizate.",
 				],
 				"- dreptul la portabilitatea datelor, respectiv (i) dreptul de a primi datele cu caracter personal într-o modalitate structurată, folosită în mod obișnuit și într-un format ușor de citit, precum și (ii) dreptul ca aceste date să fie transmise către alt operator de date, în măsura în care sunt îndeplinite condițiile prevăzute de lege;",
 				"- dreptul la opoziție, în ceea ce privește activitățile de prelucrare se poate exercita prin transmiterea unei solicitări conform celor indicate mai jos;",
 				[
-					"• în orice moment, din motive legate de situația particulară în care se află persoana vizată, ca datele care o vizează să fie prelucrate în temeiul interesului legitim sau în temeiul interesului public, cu excepția cazurilor în care poate demonstra că are motive legitime și imperioase care justifică prelucarea și care prevalează asupra intereselor, drepturilor și libertăților persoanelor vizate sau că scopul este constatarea, exercitarea sau apararea unui drept în instanță;",
+					"• în orice moment, din motive legate de situația particulară în care se află persoana vizată, ca datele care o vizează să fie prelucrate în temeiul interesului legitim sau în temeiul interesului public, cu excepția cazurilor în care poate demonstra că are motive legitime și imperioase care justifică prelucrarea și care prevalează asupra intereselor, drepturilor și libertăților persoanelor vizate sau că scopul este constatarea, exercitarea sau apărarea unui drept în instanță;",
 					"• în orice moment, în mod gratuit și fără nicio justificare, că datele care o vizează să fie prelucrate în scop de marketing direct.",
 				],
 				"- dreptul de a nu fi supus unei decizii individuale automate, respectiv dreptul de a nu fi subiectul unei decizii luate numai pe baza unor activități de prelucrare automate, inclusiv crearea de profile, care produce efecte juridice care privesc persoana vizată sau o afectează în mod similar într-o măsură semnificativă;",
-				"- dreptul de a vă adresa Autorităţii Naţionale de Supraveghere a Prelucrării Datelor cu Caracter Personal sau instanțelor competente, în măsura în care considerați necesar.",
+				"- dreptul de a vă adresa Autorității Naționale de Supraveghere a Prelucrării Datelor cu Caracter Personal sau instanțelor competente, în măsura în care considerați necesar.",
 			],
 		],
 	},

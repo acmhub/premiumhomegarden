@@ -8,7 +8,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
 	title: "Ușă Garaj",
 	description:
-		"Comoditatea și siguranța în utilizare, eleganța designului, incorporarea celor mai noi tehnologii îconformitate cu normele europene referitoare la siguranță în exploatare precum și disponibilitatea unei game de echipări opționale fac ca ușile noastre de garaj să fie soluția ideală pentru dumneavoastră.",
+		"Comoditatea și siguranța în utilizare, eleganța designului, încorporarea celor mai noi tehnologii în conformitate cu normele europene referitoare la siguranța în exploatare precum și disponibilitatea unei game de echipări opționale fac ca ușile noastre de garaj să fie soluția ideală pentru dumneavoastră.",
 	canonical: "/produse/usa-garaj",
 });
 

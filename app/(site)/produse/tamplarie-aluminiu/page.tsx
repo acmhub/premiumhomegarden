@@ -11,7 +11,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
 	title: "Tâmplărie Aluminiu",
 	description:
-		"Ferestrele noastre din aluminiu oferă calitate și confort în același timp. Alegerea usilor pentru locuinta noastra reprezinta o decizie importanta, care repercuteaza atat asupra aspectului final al locuintei cat si asupra confortului termic.",
+		"Ferestrele noastre din aluminiu oferă calitate și confort în același timp. Alegerea ușilor pentru locuința noastră reprezintă o decizie importantă, care se repercutează atât asupra aspectului final al locuinței, cât și asupra confortului termic.",
 	canonical: "/produse/tamplarie-aluminiu",
 });
 

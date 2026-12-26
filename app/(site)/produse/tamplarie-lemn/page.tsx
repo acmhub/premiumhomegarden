@@ -9,7 +9,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
 	title: "Tâmplărie Lemn Stratificat",
 	description:
-		"Ferestrele din lemn stratificat prezintă o eleganţă deosebită, eficienţă termică remarcabilă, şi rezistenţă la agresiunea mediului exterior, nefiind vulnerabile la razele ultraviolete şi ploaie.",
+		"Ferestrele din lemn stratificat prezintă o eleganță deosebită, eficiență termică remarcabilă, și rezistență la agresiunea mediului exterior, nefiind vulnerabile la razele ultraviolete și ploaie.",
 	canonical: "/produse/tamplarie-lemn",
 });
 

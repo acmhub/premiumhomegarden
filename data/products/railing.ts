@@ -5,7 +5,7 @@ export const railingTypes: ProductVariant[] = [
 		source: "/images/products/balustrada/glass-railing.webp",
 		title: "Balustradă din Sticlă",
 		descriptions: [
-			"Nu există nici o îndoială că o balustradă de sticlă adaugă eleganță oricărei locuințe sau proprietăți comerciale și se îmbină cu orice design de interior. Oferim diferite forme de balustrade și accesorii.",
+			"Nu există nicio îndoială că o balustradă de sticlă adaugă eleganță oricărei locuințe sau proprietăți comerciale și se îmbină cu orice design de interior. Oferim diferite forme de balustrade și accesorii.",
 			"În tendințele moderne de design interior, sticla a luat locul celui mai versatil material, care arată la fel de coerent cu multe stiluri arhitecturale. Opțiunea de a personaliza balustrada este deosebit de atractivă pentru cei care doresc să aducă la viață ceva original și unic. Oferim o mare varietate de feronerie cu diverse finisaje, de la inox la opțiuni din lemn cu sau fără mână curentă.",
 		],
 	},

@@ -13,7 +13,7 @@ const steps: { text: string; solid?: string[]; dashed?: string[]; before?: React
 			dashed: ["M40 40H200V190H40Z", "M120 40V190"],
 		},
 		{
-			text: "Analizează oferta de preț împreuna cu echipa noastră",
+			text: "Analizează oferta de preț împreună cu echipa noastră",
 			solid: frame,
 			dashed: ["M56 56L112 115L56 174M184 56L128 115L184 174"],
 		},

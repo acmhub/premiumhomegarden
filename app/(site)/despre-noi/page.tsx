@@ -9,7 +9,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
 	title: "Despre noi",
 	description:
-		"Echipa noastră oferă în prezent o gamă completă de ferestre, uși și accesorii aferente. Datorită produselor premium pe care le utilizăm echipă noastră asigură parteneriate de lungă durată adaptandu-se ultimelor tendințe și investind în dezvoltarea serviciilor noastre.",
+		"Echipa noastră oferă în prezent o gamă completă de ferestre, uși și accesorii aferente. Datorită produselor premium pe care le utilizăm, echipa noastră asigură parteneriate de lungă durată adaptându-se ultimelor tendințe și investind în dezvoltarea serviciilor noastre.",
 	canonical: "/despre-noi",
 });
 
@@ -28,7 +28,7 @@ export default function AboutPage() {
 
 					<Photo
 						src="/images/fillers/windowsdoors.webp"
-						alt="Ferestre si usi"
+						alt="Ferestre și uși"
 						sizes="(min-width: 1288px) 1240px, 100vw"
 						className="mt-[clamp(40px,4.45vw,64px)] aspect-[1240/560]"
 						imageClassName="object-[50%_58%]"
@@ -43,8 +43,8 @@ export default function AboutPage() {
 					<div className="flex flex-col gap-10 lg:col-span-5">
 						<p className="text-pretty text-[21px]">
 							Echipa noastră oferă în prezent o gamă completă de ferestre, uși și accesorii aferente.
-							Datorită produselor premium pe care le utilizăm echipă noastră asigură parteneriate de lungă
-							durată adaptandu-se ultimelor tendințe și investind în dezvoltarea serviciilor noastre.
+							Datorită produselor premium pe care le utilizăm, echipa noastră asigură parteneriate de lungă
+							durată adaptându-se ultimelor tendințe și investind în dezvoltarea serviciilor noastre.
 						</p>
 
 						<div className="flex flex-col gap-6">
@@ -60,14 +60,14 @@ export default function AboutPage() {
 					<div className="grid grid-cols-2 gap-6 lg:col-span-6 lg:col-start-7">
 						<Photo
 							src="/images/fillers/hala2.webp"
-							alt="Producator Tamplarie PVC"
+							alt="Producător Tâmplărie PVC"
 							sizes="(min-width: 1001px) 292px, 50vw"
 							className="aspect-[3/4]"
 							settle
 						/>
 						<Photo
 							src="/images/fillers/hala1.webp"
-							alt="Producator Tamplarie PVC"
+							alt="Producător Tâmplărie PVC"
 							sizes="(min-width: 1001px) 292px, 50vw"
 							className="mt-16 aspect-[3/4]"
 							settle

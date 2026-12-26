@@ -17,7 +17,7 @@ const faqs = [
 	{
 		question: "Cum pot achita serviciile?",
 		answer:
-			"Serviciile firmei noastre pot fi achitate în numerar la sediul nostru sau prin virament bancar în contul firmei, care apare în contractul de prestări servicii. Avansul se platește la semnarea contractului, iar diferența în ziua montajului.",
+			"Serviciile firmei noastre pot fi achitate în numerar la sediul nostru sau prin virament bancar în contul firmei, care apare în contractul de prestări servicii. Avansul se plătește la semnarea contractului, iar diferența în ziua montajului.",
 	},
 	{
 		question: "Cât durează execuția și montajul?",

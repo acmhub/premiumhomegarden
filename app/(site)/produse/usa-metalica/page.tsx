@@ -24,8 +24,8 @@ const colors = [
 ];
 
 const heatTransfer = [
-	{ value: "0,68 W/㎡K", label: "fără sticlă" },
-	{ value: "0,78 W/㎡K", label: "cu sticlă" },
+	{ value: "0,68 W/m²K", label: "fără sticlă" },
+	{ value: "0,78 W/m²K", label: "cu sticlă" },
 ];
 
 export default function UsaMetalicaPage() {
@@ -46,7 +46,7 @@ export default function UsaMetalicaPage() {
 					<div className="max-lg:order-first lg:col-span-5 lg:col-start-8">
 						<Image
 							src="/images/products/usa-metalica/profile.webp"
-							alt="Profil Usa Metalica"
+							alt="Profil Ușă Metalică"
 							width={437}
 							height={568}
 							className="mx-auto h-auto w-full max-w-[437px]"

@@ -5,7 +5,7 @@ import pergolaModels from "@/data/products/pergola-models";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
-	title: "Pergola",
+	title: "Pergolă",
 	description:
 		"O completare uimitoare pentru casa sau curtea dumneavoastră, pergola vă va transforma cu siguranță spațiul de locuit în aer liber. ",
 	canonical: "/produse/pergola",
@@ -16,7 +16,7 @@ const backgrounds = ["on-dark bg-navy !pt-0 text-white", "bg-white", "bg-mist"];
 
 export default function PergolaPage() {
 	return (
-		<ProductPage title="Pergola" endsGrey>
+		<ProductPage title="Pergolă" endsGrey>
 			{pergolaModels.map(({ source, title, descriptions }, index) => {
 				const isImageLeft = index % 2 === 0;
 

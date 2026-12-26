@@ -31,7 +31,7 @@ const services = [
 		icon: "M4 11h24v10H4zM8 11v4M12 11v6M16 11v4M20 11v6M24 11v4",
 		title: "Măsurători",
 		description:
-			"Măsuratorile corecte sunt extrem de importante. Noi realizăm această etapă cu cea mai mare atenție, în orice tip de clădire sau încăpere.",
+			"Măsurătorile corecte sunt extrem de importante. Noi realizăm această etapă cu cea mai mare atenție, în orice tip de clădire sau încăpere.",
 		longDescription:
 			"Suntem conștienți că măsurătorile precise reprezintă un element crucial în procesul de implementare a soluțiilor de tâmplărie, influențând direct aspectul estetic, funcționalitatea și compatibilitatea cu mediul înconjurător. Echipa noastră de specialiști în măsurători acordă o atenție deosebită fiecărui detaliu, indiferent de tipul de clădire sau încăpere în care urmează să fie instalate produsele noastre de tâmplărie.",
 	},

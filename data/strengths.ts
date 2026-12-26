@@ -10,7 +10,7 @@ const strengths = [
 			"Produsele noastre reflectă standarde înalte de calitate și durabilitate, garantând satisfacția clienților.",
 	},
 	{
-		title: "Prețuri competitve",
+		title: "Prețuri competitive",
 		paragraph: "Ne străduim să oferim produse de înaltă calitate la prețuri competitive pe piață.",
 	},
 ];

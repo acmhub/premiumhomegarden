@@ -84,7 +84,7 @@ export default function ContactForm({ variant = "section" }: ContactFormProps) {
 					onInput={clearError("email")}
 					{...fieldProps}
 				/>
-				<FormField label="Numar de telefon" name="phone_number" type="tel" autoComplete="tel" {...fieldProps} />
+				<FormField label="Număr de telefon" name="phone_number" type="tel" autoComplete="tel" {...fieldProps} />
 			</div>
 
 			<FormField

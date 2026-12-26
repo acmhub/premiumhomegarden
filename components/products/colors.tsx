@@ -31,7 +31,7 @@ export default function Colors() {
 					<div className="lg:col-span-5 lg:col-start-8">
 						<Image
 							src="/images/colors/colors-profile.png"
-							alt="Paletar Tamplarie Imitatie Lemn sau RAL"
+							alt="Paletar Tâmplărie Imitație Lemn sau RAL"
 							width={273}
 							height={300}
 							className="ml-auto h-auto w-full max-w-[446px] mix-blend-multiply"

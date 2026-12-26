@@ -7,7 +7,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
 	title: "Copertină",
 	description:
-		"Copertina este concepută să fie folosite pe tot parcursul anului. Astfel, nu mai depinzi de anotimpuri sau de condițiile meteo atunci când vrei să te relaxezi.",
+		"Copertina este concepută să fie folosită pe tot parcursul anului. Astfel, nu mai depinzi de anotimpuri sau de condițiile meteo atunci când vrei să te relaxezi.",
 	canonical: "/produse/copertina",
 });
 

@@ -5,7 +5,7 @@ export default function Glass() {
 		<section className="grid bg-white lg:grid-cols-2">
 			<Photo
 				src="/images/products/sticla/highlight.webp"
-				alt="Sticla Termoizolanta Termopan Tripan"
+				alt="Sticlă Termoizolantă Termopan Tripan"
 				sizes="(min-width: 1001px) 60vw, 100vw"
 				className="aspect-[3/2] lg:aspect-auto lg:min-h-[520px]"
 				imageClassName="object-[80%_50%]"

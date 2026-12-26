@@ -6,7 +6,7 @@ export const rollerTypes: ProductVariant[] = [
 		profile: "/images/products/rulou-exterior/rulou-aplicat-transparent.webp",
 		title: "Rulou Exterior Aplicat",
 		descriptions: [
-			"Obține o estetică modernă și o funcționalitate de încredere cu rulourile exterioare din aluminiu aplicate. Aceste rulouri combina aspectul elegant al aluminiului cu caracteristicile practice de protecție solară și termică. Fie că îți dorești o reducere a consumului de energie sau o mai mare siguranță, aceste rulouri sunt alegerea ideală pentru tine.",
+			"Obține o estetică modernă și o funcționalitate de încredere cu rulourile exterioare din aluminiu aplicate. Aceste rulouri combină aspectul elegant al aluminiului cu caracteristicile practice de protecție solară și termică. Fie că îți dorești o reducere a consumului de energie sau o mai mare siguranță, aceste rulouri sunt alegerea ideală pentru tine.",
 		],
 	},
 	{
@@ -46,7 +46,7 @@ export const customisationData: CustomisationCategory[] = [
 		items: [
 			{
 				source: "/images/products/rulou-exterior/caseta1.webp",
-				label: "Casetă Tesită 45°",
+				label: "Casetă Teșită 45°",
 			},
 			{
 				source: "/images/products/rulou-exterior/caseta2.webp",
@@ -54,7 +54,7 @@ export const customisationData: CustomisationCategory[] = [
 			},
 			{
 				source: "/images/products/rulou-exterior/caseta3.webp",
-				label: "Casetă Tesită 90°",
+				label: "Casetă Teșită 90°",
 			},
 		],
 	},

@@ -32,7 +32,7 @@ export const pvcSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Coeficient Transfer Termic",
-				value: "1.3 W/m2k",
+				value: "1.3 W/m²K",
 			},
 		],
 	},
@@ -67,7 +67,7 @@ export const pvcSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Coeficient Transfer Termic",
-				value: "1.33 W/m2k",
+				value: "1.33 W/m²K",
 			},
 		],
 	},
@@ -102,7 +102,7 @@ export const pvcSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Coeficient Transfer Termic",
-				value: "1.3 W/m2k",
+				value: "1.3 W/m²K",
 			},
 		],
 	},
@@ -137,7 +137,7 @@ export const pvcSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Coeficient Transfer Termic",
-				value: "0.98 W/m2k",
+				value: "0.98 W/m²K",
 			},
 		],
 	},
@@ -172,7 +172,7 @@ export const pvcSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Coeficient Transfer Termic",
-				value: "0.94 W/m2k",
+				value: "0.94 W/m²K",
 			},
 		],
 	},
@@ -202,7 +202,7 @@ export const aluminiumSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Varianta Constructivă",
-				value: "Fara barieră termică",
+				value: "Fără barieră termică",
 			},
 		],
 	},
@@ -229,7 +229,7 @@ export const aluminiumSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Coeficient Transfer Termic",
-				value: "1.44 W/m2k",
+				value: "1.44 W/m²K",
 			},
 		],
 	},
@@ -256,7 +256,7 @@ export const aluminiumSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Varianta Constructivă",
-				value: "Fara barieră termică",
+				value: "Fără barieră termică",
 			},
 		],
 	},
@@ -283,7 +283,7 @@ export const aluminiumSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Izolare Termică",
-				value: "0.9 W/m2k",
+				value: "0.9 W/m²K",
 			},
 			{
 				label: "Varianta Constructivă",
@@ -314,7 +314,7 @@ export const aluminiumSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Izolare Termică",
-				value: "0.8 W/m2k",
+				value: "0.8 W/m²K",
 			},
 			{
 				label: "Varianta Constructivă",
@@ -337,7 +337,7 @@ export const aluminiumSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Izolare Termică",
-				value: "1.15 W/m2k",
+				value: "1.15 W/m²K",
 			},
 			{
 				label: "Vitrare",
@@ -364,7 +364,7 @@ export const aluminiumSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Izolare Termică",
-				value: "9.3 W/m2k",
+				value: "9.3 W/m²K",
 			},
 			{
 				label: "Vitrare",
@@ -372,7 +372,7 @@ export const aluminiumSystems: ProfileSystem[] = [
 			},
 			{
 				label: "Varianta Constructivă",
-				value: "Fara barieră termică",
+				value: "Fără barieră termică",
 			},
 		],
 	},

@@ -38,7 +38,7 @@ export default function About() {
 				<div className="flex flex-col gap-4 lg:col-span-7">
 					<Photo
 						src="/images/fillers/windowsdoors.webp"
-						alt="Ferestre si usi"
+						alt="Ferestre și uși"
 						sizes="(min-width: 1288px) 710px, (min-width: 1001px) 58vw, 100vw"
 						className="aspect-[3/2]"
 						imageClassName="[scale:1.12]"

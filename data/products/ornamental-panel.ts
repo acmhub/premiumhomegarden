@@ -567,7 +567,7 @@ export const panelModels: ProductModel[] = [
 	},
 	{
 		source: "/images/products/panel-ornamental/models/R2202.jpg",
-		name: "HG R2203",
+		name: "HG R2202",
 	},
 	{
 		source: "/images/products/panel-ornamental/models/R2204.jpg",

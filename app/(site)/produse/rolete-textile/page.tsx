@@ -7,7 +7,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
 	title: "Rolete Textile",
 	description:
-		"Roletele textile adaugă stil și personalitate interiorului clădirilor, reprezentând o soluție simplă și economică pentru decorarea acestuia, în anumite situatii putând înlocui jaluzelele verticale.",
+		"Roletele textile adaugă stil și personalitate interiorului clădirilor, reprezentând o soluție simplă și economică pentru decorarea acestuia, în anumite situații putând înlocui jaluzelele verticale.",
 	canonical: "/produse/rolete-textile",
 });
 

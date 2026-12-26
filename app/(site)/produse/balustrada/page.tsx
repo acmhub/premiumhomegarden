@@ -8,7 +8,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
 	title: "Balustradă",
 	description:
-		"Nu există nici o îndoială că o balustradă oferă eleganță oricărei locuințe sau proprietăți comerciale. Oferim diferite forme de balustrade și accesorii.",
+		"Nu există nicio îndoială că o balustradă oferă eleganță oricărei locuințe sau proprietăți comerciale. Oferim diferite forme de balustrade și accesorii.",
 	canonical: "/produse/balustrada",
 });
 

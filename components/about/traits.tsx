@@ -4,12 +4,12 @@ const traits = [
 	{
 		title: "Misiunea noastră",
 		paragraph:
-			"este aceea de a oferi servicii de încredere prin ofertare corectă, calitate pentru lucrariile efectuate, promptitudine în abordarea fiecărei solicitări, utilizând materiale conforme cu cele mai înalte standarde.",
+			"este aceea de a oferi servicii de încredere prin ofertare corectă, calitate pentru lucrările efectuate, promptitudine în abordarea fiecărei solicitări, utilizând materiale conforme cu cele mai înalte standarde.",
 	},
 	{
 		title: "Viziunea noastră",
 		paragraph:
-			"este aceea de a se diferentia de multitudinea de societati concurente, oferind calitate si respectând cerințele clienților noștri!",
+			"este aceea de a se diferenția de multitudinea de societăți concurente, oferind calitate și respectând cerințele clienților noștri!",
 	},
 	{
 		title: "Valorile",
