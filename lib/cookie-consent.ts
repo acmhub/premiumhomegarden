@@ -5,10 +5,21 @@ export type ConsentStatus = "granted" | "denied";
 
 export const CONSENT_COOKIE = "cookie_consent";
 const GRANTED_EXPIRY_DAYS = 14;
-const RELOAD_DELAY_MS = 200;
+
+const listeners = new Set<() => void>();
+// Keeps the choice until the page is closed if the browser does not store cookies.
+let sessionConsent: ConsentStatus | undefined;
 
 export function getStoredConsent() {
-	return Cookies.get(CONSENT_COOKIE) as ConsentStatus | undefined;
+	return (Cookies.get(CONSENT_COOKIE) as ConsentStatus | undefined) ?? sessionConsent;
+}
+
+/** Calls `listener` whenever the visitor makes a choice, wherever on the page that is. */
+export function subscribeToConsent(listener: () => void) {
+	listeners.add(listener);
+	return () => {
+		listeners.delete(listener);
+	};
 }
 
 function removeOtherCookies() {
@@ -27,7 +38,7 @@ export function enforceStoredConsent() {
 	if (getStoredConsent() !== "granted") removeOtherCookies();
 }
 
-/** Stores the visitor's choice, then reloads so that every script starts with it. */
+/** Stores the visitor's choice and applies it at once: Google Analytics follows it without a reload. */
 export function saveConsent(status: ConsentStatus) {
 	updateAnalyticsConsent(status);
 
@@ -38,5 +49,6 @@ export function saveConsent(status: ConsentStatus) {
 		Cookies.set(CONSENT_COOKIE, status, { expires: GRANTED_EXPIRY_DAYS });
 	}
 
-	setTimeout(() => window.location.reload(), RELOAD_DELAY_MS);
+	sessionConsent = status;
+	listeners.forEach((listener) => listener());
 }

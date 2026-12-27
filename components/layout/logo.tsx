@@ -1,11 +1,11 @@
 const sizes = {
 	header: {
-		root: "flex items-center gap-2.5 nav:gap-3",
-		text: "flex flex-col gap-1 nav:gap-[5px]",
+		root: "flex items-center gap-2 nav:gap-2.5",
+		text: "flex flex-col gap-[3px] nav:gap-1",
 		// Smaller while the header shows the burger menu.
-		emblem: "w-[45px] nav:w-[54px]",
-		name: "w-[136px] nav:w-[156px]",
-		tagline: "w-[113px] nav:w-[130px]",
+		emblem: "w-9 nav:w-[42px]",
+		name: "w-[110px] nav:w-[124px]",
+		tagline: "w-[92px] nav:w-[103px]",
 	},
 	footer: {
 		root: "flex flex-col gap-5",

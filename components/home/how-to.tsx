@@ -102,7 +102,7 @@ export default function HowTo() {
 								<span aria-hidden="true" className="block font-display text-3xl leading-none text-gold">
 									{index + 1}
 								</span>
-								<span className="mt-3 block text-balance text-[21px] leading-[1.4]">{text}</span>
+								<span className="mt-3 block max-w-[260px] text-balance text-[21px] leading-[1.4]">{text}</span>
 							</div>
 						</li>
 					))}

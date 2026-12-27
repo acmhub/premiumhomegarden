@@ -1,26 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, m } from "framer-motion";
-import { getStoredConsent, saveConsent, type ConsentStatus } from "@/lib/cookie-consent";
+import { getStoredConsent, saveConsent, subscribeToConsent } from "@/lib/cookie-consent";
 
 const APPEAR_DELAY_MS = 1000;
+const getServerConsent = () => undefined;
 
 export default function CookieBanner() {
-	const [isVisible, setIsVisible] = useState(false);
+	const consent = useSyncExternalStore(subscribeToConsent, getStoredConsent, getServerConsent);
+	const [isDelayOver, setIsDelayOver] = useState(false);
+	const isVisible = isDelayOver && !consent;
 
 	useEffect(() => {
-		if (getStoredConsent()) return;
-
-		const timeout = setTimeout(() => setIsVisible(true), APPEAR_DELAY_MS);
+		const timeout = setTimeout(() => setIsDelayOver(true), APPEAR_DELAY_MS);
 		return () => clearTimeout(timeout);
 	}, []);
-
-	const handleConsent = (status: ConsentStatus) => {
-		saveConsent(status);
-		setIsVisible(false);
-	};
 
 	return (
 		<AnimatePresence>
@@ -47,14 +43,14 @@ export default function CookieBanner() {
 						<button
 							className="btn btn-ghost min-h-11 flex-1 px-4"
 							type="button"
-							onClick={() => handleConsent("denied")}
+							onClick={() => saveConsent("denied")}
 						>
 							Refuz
 						</button>
 						<button
 							className="btn btn-gold min-h-11 flex-1 px-4"
 							type="button"
-							onClick={() => handleConsent("granted")}
+							onClick={() => saveConsent("granted")}
 						>
 							Accept
 						</button>

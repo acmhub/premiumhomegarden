@@ -1,22 +1,14 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
-import { getStoredConsent, saveConsent, type ConsentStatus } from "@/lib/cookie-consent";
+import { useSyncExternalStore } from "react";
+import { getStoredConsent, saveConsent, subscribeToConsent } from "@/lib/cookie-consent";
 
-const subscribe = () => () => {};
 const getServerConsent = () => undefined;
 
 export default function CookieConsentToggle() {
-	const storedConsent = useSyncExternalStore(subscribe, getStoredConsent, getServerConsent);
-	const [newConsent, setNewConsent] = useState<ConsentStatus>();
-	const isGranted = (newConsent ?? storedConsent) === "granted";
+	const isGranted = useSyncExternalStore(subscribeToConsent, getStoredConsent, getServerConsent) === "granted";
 
-	const handleChange = () => {
-		const status = isGranted ? "denied" : "granted";
-
-		setNewConsent(status);
-		saveConsent(status);
-	};
+	const handleChange = () => saveConsent(isGranted ? "denied" : "granted");
 
 	return (
 		<section className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 bg-mist p-[clamp(28px,3.4vw,48px)]">

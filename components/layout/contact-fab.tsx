@@ -1,9 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
+import { AnimatePresence, m, stagger, type Variants } from "framer-motion";
 import socials from "@/data/socials";
 import { useClickAway } from "@/hooks/use-click-away";
+
+// The links rise out of the button one by one, the nearest first, and go back in the opposite order.
+const listVariants: Variants = {
+	open: { transition: { delayChildren: stagger(0.06, { from: "last" }) } },
+	closed: { transition: { delayChildren: stagger(0.04, { from: "first" }) } },
+};
+
+const itemVariants: Variants = {
+	open: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 380, damping: 24 } },
+	closed: { opacity: 0, y: 24, scale: 0.8, transition: { duration: 0.18, ease: "easeIn" } },
+};
 
 /** Floating button that expands into the contact and social links. */
 export default function ContactFab() {
@@ -55,33 +66,31 @@ export default function ContactFab() {
 				</svg>
 			</button>
 
-			<div className="absolute left-0 bottom-full mb-2 flex flex-col gap-2">
-				<AnimatePresence>
-					{isVisible &&
-						isExpanded &&
-						socials.map(({ href, Icon, label }, index) => (
+			<AnimatePresence>
+				{isVisible && isExpanded && (
+					<m.div
+						variants={listVariants}
+						initial="closed"
+						animate="open"
+						exit="closed"
+						className="absolute bottom-full left-0 mb-2 flex flex-col gap-2"
+					>
+						{socials.map(({ href, Icon, label }) => (
 							<m.a
-								initial={{ opacity: 0, y: 50 }}
-								animate={{ opacity: 1, y: 0 }}
-								exit={{ opacity: 0, y: 50 }}
-								transition={{
-									type: "spring",
-									stiffness: 100,
-									damping: 15,
-									delay: index * 0.02,
-								}}
+								variants={itemVariants}
 								href={href}
 								target="_blank"
 								rel="noopener noreferrer"
 								aria-label={label}
-								className="z-10 flex h-11 w-11 items-center justify-center border border-gold bg-navy text-gold transition-colors hover:bg-navy-hover"
+								className="flex h-11 w-11 items-center justify-center border border-gold bg-navy text-gold transition-colors hover:bg-navy-hover"
 								key={href}
 							>
 								<Icon className="h-5 w-5" aria-hidden="true" />
 							</m.a>
 						))}
-				</AnimatePresence>
-			</div>
+					</m.div>
+				)}
+			</AnimatePresence>
 		</div>
 	);
 }
